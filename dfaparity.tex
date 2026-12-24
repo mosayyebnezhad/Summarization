@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{xepersian}
+\usepackage{amssymb}
+
+\usepackage{tikz}
+\usetikzlibrary{automata, positioning, arrows.meta}
+
+
+\settextfont[
+    Path = {/Users/mosayyebnezhad/Library/Fonts/},
+    Extension = {.ttf},
+    UprightFont = {AradVF},
+    BoldFont = {AradVF},
+    BoldFeatures = {Weight=700}
+]{AradVF}
+
+
+\title{ریاضیات گسسته}
+\author{محمدحسن مسیب نژاد}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{tikzpicture}[
+    ->,
+    >=Stealth,
+    auto,
+    node distance=3cm,
+    every state/.style={minimum size=1.3cm}
+]
+    \node[state, initial, accepting] (q0) {$q_0$};
+    \node[state, above right=of q0] (q1) {$q_1$};
+    \node[state, below right=of q0] (q2) {$q_2$};
+    \node[state, accepting, right=of q1,
+          yshift=-1.5cm] (q3) {$q_3$};
+
+    \path
+        (q0) edge[bend left] node {$a$} (q1)
+        (q1) edge[bend left] node {$a$} (q0)
+
+        (q0) edge[bend left] node {$b$} (q2)
+        (q2) edge[bend left] node {$b$} (q0)
+
+        (q1) edge[bend left] node {$b$} (q3)
+        (q3) edge[bend left] node {$b$} (q1)
+
+        (q2) edge[bend left] node {$a$} (q3)
+        (q3) edge[bend left] node {$a$} (q2);
+\end{tikzpicture}
+\end{center}
+
+\end{document}
