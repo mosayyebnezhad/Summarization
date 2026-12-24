@@ -24,19 +24,34 @@
 \begin{document}
 \maketitle
 
+\[
+L = \{w \in \{a,b\}^{*} \mid
+|w|_a \equiv |w|_b \pmod{2}\}
+\]
+
 \begin{center}
 \begin{tikzpicture}[
     ->,
     >=Stealth,
     auto,
     node distance=3cm,
-    every state/.style={minimum size=1.3cm}
+    every state/.style={
+        minimum size=1.5cm
+    }
 ]
-    \node[state, initial, accepting] (q0) {$q_0$};
-    \node[state, above right=of q0] (q1) {$q_1$};
-    \node[state, below right=of q0] (q2) {$q_2$};
-    \node[state, accepting, right=of q1,
-          yshift=-1.5cm] (q3) {$q_3$};
+    \node[state, accepting] (q0)
+        {$a_o b_o$};
+
+    \node[state, above right=of q0] (q1)
+        {$a_e b_o$};
+
+    \node[state, below right=of q0] (q2)
+        {$a_o b_e$};
+
+    \node[state, initial, accepting,
+          initial text={}, right=of q1,
+          yshift=-1.5cm] (q3)
+        {$a_e b_e$};
 
     \path
         (q0) edge[bend left] node {$a$} (q1)
