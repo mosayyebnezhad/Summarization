@@ -1,0 +1,70 @@
+\documentclass{article}
+\input{tgate}
+\usepackage{tikz}
+\usetikzlibrary{circuits.logic.US,positioning}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    circuit logic US,
+    every circuit symbol/.style={draw, thick},
+    line width=1pt,
+    line cap=round,
+    line join=round
+]
+
+% Transmission gates
+\tgate{4}{2}
+\tgate{4}{-2}
+
+% Inputs
+\node[left] at (0.8,2) {$a$};
+\node[left] at (0.8,-2) {$\overline{a}$};
+
+\draw (0.8,2) -- (3.5,2);
+\draw (0.8,-2) -- (3.5,-2);
+
+% Inverter
+\node[not gate, scale=1.2] (inv) at (2,0) {};
+
+\node[left] at (0,0) {$b$};
+\draw (0,0) -- (inv.input);
+
+% Inverted control
+\draw (inv.output) -- (4,0);
+\draw (4,0) -- (4,1.9);
+\draw (4,0) -- (4,-1.9);
+
+% Direct control: upper gate
+\draw (0.6,0)
+    -- (0.6,3)
+    -- (4,3)
+    -- (4,2.4);
+
+% Direct control: lower gate
+\draw (0.6,0)
+    -- (0.6,-3)
+    -- (4,-3)
+    -- (4,-2.4);
+
+% Output
+\draw (4.5,2) -- (6,2)
+    -- (6,-2) -- (4.5,-2);
+
+\draw (6,0) -- (7,0)
+    node[right] {$f_{\mathrm{out}}$};
+
+% Junctions
+\fill (0.6,0) circle (2pt);
+\fill (4,0) circle (2pt);
+\fill (6,0) circle (2pt);
+
+% Annotation
+\draw[->,thin] (4.5,2.8)
+    .. controls (4.6,3.7) and (5.3,3.8) ..
+    (5.8,3.8)
+    node[right] {Transmission Gate};
+
+\end{tikzpicture}
+
+\end{document}

@@ -1,5 +1,9 @@
 \documentclass{article}
+\usepackage{amsmath}
+\usepackage{tikz}
 \usepackage{xepersian}
+\usepackage{amssymb}
+\input{tgate.tex}
 
 \settextfont[
     Path = {/Users/mosayyebnezhad/Library/Fonts/},
@@ -10,8 +14,8 @@
 ]{AradVF}
 
 
-\title{A Sample Document}
-\author{LaTeX.to}
+\title{ریاضیات گسسته}
+\author{محمدحسن مسیب نژاد}
 \date{\today}
 
 \begin{document}
@@ -23,10 +27,46 @@ left and press \textbf{Preview} to render it as a PDF.
 
 \section{A Little Math}
 The quadratic formula gives the roots of $ax^2 + bx + c = 0$:
+
 \[
-  x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}.
+  x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
 \]
 
-اولین فایل latex من برای درس
+
+
+
+
+\[
+\begin{array}{c}
+\overline{q} \leftrightarrow  p \\
+p \rightarrow p \\
+\hline
+\therefore\quad \overline{q} \rightarrow r
+\end{array}
+\]
+
+
+\section{A Little Math}
+The quadratic formula gives the roots of $ax^2 + bx + c = 0$:
+
+\begin{tikzpicture}[
+    circuit logic US,
+    every circuit symbol/.style={draw, thick},
+    line width=1pt,
+    line cap=round,
+    line join=round
+]
+
+% Transmission gates
+\tgate{4}{2}
+\tgate{4}{-2}
+
+\tgate{4}{2}
+\end{tikzpicture}
+
+
+\begin{tikzpicture}
+  \node[draw] at (0.312,2.8) {nokk};
+\end{tikzpicture}
 
 \end{document}
