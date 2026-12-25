@@ -1,0 +1,9 @@
+\contentsline {section}{\numberline {1}نظریه زبان‌ها و ماشین‌ها}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}تعریف زبان}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}پیشوند و پسوند}{2}{subsection.1.2}%
+\contentsline {section}{\numberline {2}ماشین متناهی}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}ماشین DFA}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}ماشین NFA}{2}{subsection.2.2}%
+\contentsline {section}{\numberline {3}ادغام‌پذیری}{2}{section.3}%
+\contentsline {section}{\numberline {4}چرت و پرت من}{2}{section.4}%
+\contentsline {section}{\numberline {5}داخل پوشه ای}{2}{section.5}%
