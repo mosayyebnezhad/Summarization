@@ -1,0 +1,42 @@
+\definecolor{SectionColor}{HTML}{2563EB}
+\definecolor{MainSectionColor}{HTML}{1D4ED8}
+
+
+
+
+\titleformat{\subsection}
+  {\TitleFont\Large\color{SectionColor}}
+  {\thesubsection}
+  {1em}
+  {}
+  [\vspace{2pt}\titlerule]
+
+\titlespacing*{\subsection}
+  {0pt}{2em}{1em}
+
+
+  \titleformat{\subsubsection}
+  {\TitleFont\large\color{black}}
+  {\thesubsubsection}
+  {0.8em}
+  {}
+
+\titlespacing*{\subsubsection}
+  {0pt}{1.5em}{0.5em}
+
+
+
+
+
+\titleformat{\section}[block]
+  {\centering\TitleFont\bfseries\Huge\color{MainSectionColor}}
+  {}
+  {0pt}
+  {}
+  [\vspace{12pt}
+   {\color{MainSectionColor}\rule{0.85\textwidth}{2pt}}]
+
+\titlespacing*{\section}
+  {0pt}
+  {3em}
+  {2em}

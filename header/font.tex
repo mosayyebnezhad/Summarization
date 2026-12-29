@@ -1,0 +1,57 @@
+
+% ==========================================
+% Typography Configuration
+% Font: Dastkhat
+% Engine: XeLaTeX
+% ==========================================
+
+\usepackage{titlesec}
+
+% ------------------------------------------
+% 1. Main Persian Font
+% ------------------------------------------
+
+
+% فونت اصلی متن
+\settextfont[
+    Path = {/Users/mosayyebnezhad/Library/Fonts/},
+    Extension = {.ttf},
+    UprightFont = {Dastkhat-Regular},
+    BoldFont = {Dastkhat-Bold}
+]{Dastkhat-Regular}
+
+% فونت تیترها
+\defpersianfont\TitleFont[
+    Path = {/Users/mosayyebnezhad/Library/Fonts/},
+    Extension = {.ttf},
+    UprightFont = {Dastkhat-Bold}
+]{Dastkhat-Bold}
+
+
+% Part
+\titleformat{\part}
+  {\TitleFont\Huge}
+  {}
+  {1em}
+  {}
+
+% Section
+\titleformat{\section}
+  {\TitleFont\Large}
+  {\thesection}
+  {1em}
+  {}
+
+% Subsection
+\titleformat{\subsection}
+  {\TitleFont\large}
+  {\thesubsection}
+  {1em}
+  {}
+
+% Subsubsection
+\titleformat{\subsubsection}
+  {\TitleFont\normalsize}
+  {\thesubsubsection}
+  {1em}
+  {}

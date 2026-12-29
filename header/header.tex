@@ -1,15 +1,31 @@
 
+% ==========================================
+% Main Header
+% Engine: XeLaTeX
+% ==========================================
+
 \usepackage[margin=1.5cm]{geometry}
+\usepackage{fontawesome5}
 \usepackage{amsmath,amssymb}
 \usepackage{fancyhdr}
 \usepackage{import}
 \usepackage{xcolor}
-
-
-
 \usepackage{tikz}
 \usepackage{graphicx}
+\usepackage[most]{tcolorbox}
+\usepackage{xepersian}
 
+% Font configuration
+
+\subimport{./}{part}
+\subimport{./}{font}
+\subimport{./}{boxes}
+\subimport{./}{sections}
+
+% Latin font
+\setlatintextfont{Latin Modern Roman}
+
+% Hyperref
 \usepackage[
     unicode=true,
     colorlinks=true,
@@ -18,28 +34,8 @@
     citecolor=purple,
     bookmarks=true,
     bookmarksopen=true
-    ]{hyperref}
-    
-\usepackage{xepersian}
+]{hyperref}
 
-
-\setlatintextfont{Latin Modern Roman}
-
-\settextfont[
-    Path = /Users/mosayyebnezhad/Library/Fonts/,
-    Extension = .ttf,
-    BoldFont = AradVF,
-    BoldFeatures = {RawFeature={axis={wght=700}}}
-]{AradVF}
-
-
-
-
-
+% Section numbering
 \setcounter{tocdepth}{3}
 \setcounter{secnumdepth}{6}
-
-
-
-
-

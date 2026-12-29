@@ -1,0 +1,71 @@
+% رنگ‌ها
+\definecolor{NoteBlue}{HTML}{2563EB}
+\definecolor{NoteYellow}{HTML}{D97706}
+\definecolor{NoteRed}{HTML}{DC4444}
+
+% نکته آموزشی
+\newtcolorbox{note}{
+    enhanced,
+    breakable,
+    colback=NoteBlue!5,
+    colframe=NoteBlue,
+    boxrule=0.8pt,
+    arc=2mm,
+    title={نکته آموزشی},
+    fonttitle=\TitleFont,
+    coltitle=NoteBlue,
+    attach boxed title to top right={
+        yshift=-2mm,
+        xshift=-3mm
+    },
+    boxed title style={
+        colback=white,
+        colframe=NoteBlue,
+        boxrule=0pt
+    },
+    top=4mm
+}
+
+% نکته مهم
+\newtcolorbox{important}{
+    enhanced,
+    breakable,
+    colback=NoteYellow!7,
+    colframe=NoteYellow,
+    boxrule=0.8pt,
+    arc=2mm,
+    title={نکته مهم کنکوری},
+    fonttitle=\TitleFont,
+    coltitle=NoteYellow,
+    attach boxed title to top right={
+        yshift=-2mm,
+        xshift=-3mm
+    },
+    boxed title style={
+        colback=white,
+        boxrule=0pt
+    },
+    top=4mm
+}
+
+% هشدار
+\newtcolorbox{warning}{
+    enhanced,
+    breakable,
+    colback=NoteRed!5,
+    colframe=NoteRed,
+    boxrule=0.8pt,
+    arc=2mm,
+    title={اشتباه رایج},
+    fonttitle=\TitleFont,
+    coltitle=NoteRed,
+    attach boxed title to top right={
+        yshift=-2mm,
+        xshift=-3mm
+    },
+    boxed title style={
+        colback=white,
+        boxrule=0pt
+    },
+    top=4mm
+}

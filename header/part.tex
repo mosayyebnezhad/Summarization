@@ -1,0 +1,24 @@
+\definecolor{PartColor}{HTML}{2563EB}
+
+\newcommand{\lesson}[2]{%
+    \clearpage
+    \thispagestyle{empty}
+
+    % اضافه کردن به فهرست مطالب
+    \addcontentsline{toc}{part}{#2}
+
+    \vspace*{\fill}
+
+    \begin{center}
+        {\color{PartColor}
+         \fontsize{52}{60}\selectfont #1\par}
+
+        \vspace{1.5cm}
+
+        {\TitleFont\fontsize{30}{45}\selectfont #2\par}
+    \end{center}
+
+    \vspace*{\fill}
+
+    \clearpage
+}
