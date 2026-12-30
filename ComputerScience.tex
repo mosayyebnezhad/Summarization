@@ -1,0 +1,84 @@
+
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{import}
+\import{./header/}{header}
+
+% ==========================================
+% Document Information
+% ==========================================
+\title{خلاصه‌نویسی مهندسی کامپیوتر}
+\author{محمدحسن مسیب نژاد}
+\date{۱۴۰۷}
+
+\begin{document}
+
+% ==========================================
+% Cover Page
+% ==========================================
+\begin{titlepage}
+    \centering
+
+    \vspace*{2.5cm}
+
+    % {\Huge \faLaptopCode\par}
+
+    \vspace{1.5cm}
+
+    {\Huge\TitleFont خلاصه‌نویسی مهندسی کامپیوتر\par}
+
+    \vspace{0.8cm}
+
+    {\Large مجموعه درس‌نامه‌ها و نکات کنکوری\par}
+
+    \vfill
+    
+    
+    \vfill
+    {\large
+    \faGraduationCap\quad کارشناسی ارشد مهندسی کامپیوتر
+    \par}
+
+    \vspace{1cm}
+
+    {\large ۱۴۰۷}
+    |
+    محمدحسن مسیب نژاد
+
+    \vspace*{1.5cm}
+\end{titlepage}
+
+% ==========================================
+% Table of Contents
+% ==========================================
+\pagenumbering{roman}
+
+\tableofcontents
+
+\clearpage
+
+\pagenumbering{arabic}
+
+% ==========================================
+% Lessons
+% ==========================================
+
+
+\subimport{TheoryofLanguagesandAutomata/mux/}{mux}
+
+\clearpage
+
+
+\subimport{LogicCircuits/mux/}{mux}
+
+\end{document}
+
+% \lesson{\faMemory}{معماری کامپیوتر}
+% \lesson{\faDatabase}{ساختمان داده و طراحی الگوریتم}
+% \lesson{\faLaptopCode}{مبانی کامپیوتر}
+% \lesson{\faLinux}{سیستم‌عامل}
+% \lesson{\faDice}{احتمال و آمار مهندسی}
+% \lesson{\faGlobeAmericas}{زبان انگلیسی}
+% \lesson{\faRobot}{هوش مصنوعی}
+
+% \lesson{\faSuperscript}{ریاضیات گسسته}

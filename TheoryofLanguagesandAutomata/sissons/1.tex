@@ -1,0 +1,196 @@
+\subsection{زبان وابسته به متن}
+
+
+زبان وابسته به متن (\lr{Context-Sensitive Language})
+یکی از چهار دسته زبان در سلسله‌مراتب چامسکی
+(\lr{Chomsky Hierarchy}) است.
+
+در این زبان‌ها، امکان تولید یا جایگزینی یک نماد
+می‌تواند به نمادها و رشته‌های اطراف آن وابسته باشد.
+
+\subsection{تفاوت زبان مستقل از متن و وابسته به متن}
+
+\subsubsection{زبان مستقل از متن}
+
+در زبان مستقل از متن
+(\lr{Context-Free Language})،
+قواعد تولید به شکل زیر هستند:
+
+\[
+A \rightarrow \gamma
+\]
+
+در این قاعده، برای جایگزینی نماد \(A\)،
+نیازی به بررسی نمادهای اطراف آن نیست.
+
+\subsubsection{زبان وابسته به متن}
+
+در زبان وابسته به متن
+(\lr{Context-Sensitive Language})،
+قواعد تولید می‌توانند به شکل زیر باشند:
+
+\[
+\alpha A \beta \rightarrow \alpha \gamma \beta
+\]
+
+در این قاعده، جایگزینی \(A\) به حضور متن‌های
+\(\alpha\) و \(\beta\) در اطراف آن وابسته است.
+
+به عبارت دیگر، نماد \(A\) در یک بافت مشخص
+(\lr{Context}) جایگزین می‌شود.
+
+\subsection{یک مثال مهم}
+
+زبان زیر را در نظر بگیرید:
+
+\[
+L = \{a^n b^n c^n \mid n \geq 1\}
+\]
+
+در این زبان، تعداد نمادهای \(a\)، \(b\) و \(c\)
+باید با یکدیگر برابر باشد.
+
+چند رشته عضو این زبان عبارت‌اند از:
+
+\[
+abc
+\]
+
+\[
+aabbcc
+\]
+
+\[
+aaabbbccc
+\]
+
+اما رشته زیر عضو زبان نیست:
+
+\[
+aabbbcc
+\]
+
+زیرا تعداد نمادهای \(a\)، \(b\) و \(c\) برابر نیست.
+
+\begin{note}
+زبان \(L = \{a^n b^n c^n \mid n \geq 1\}\)
+یک زبان وابسته به متن است، اما مستقل از متن نیست.
+\end{note}
+
+\subsection{ماشین تشخیص‌دهنده}
+
+زبان‌های وابسته به متن توسط ماشین خطی محدود
+(\lr{Linear Bounded Automaton - LBA})
+قابل تشخیص هستند.
+
+ماشین خطی محدود، نوعی ماشین تورینگ
+(\lr{Turing Machine}) است که فضای نوار مورد استفاده
+آن به طول ورودی محدود می‌شود.
+
+\subsection{سلسله‌مراتب چامسکی}
+
+سلسله‌مراتب چامسکی زبان‌های صوری را به چهار دسته
+تقسیم می‌کند:
+
+\begin{enumerate}
+    \item نوع صفر: زبان‌های بازگشتی‌شمارش‌پذیر
+    (\lr{Recursively Enumerable Languages})
+
+    \item نوع یک: زبان‌های وابسته به متن
+    (\lr{Context-Sensitive Languages})
+
+    \item نوع دو: زبان‌های مستقل از متن
+    (\lr{Context-Free Languages})
+
+    \item نوع سه: زبان‌های منظم
+    (\lr{Regular Languages})
+\end{enumerate}
+
+\subsubsection{ماشین تشخیص‌دهنده هر نوع زبان}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{نوع زبان} & \textbf{ماشین تشخیص‌دهنده} \\
+\hline
+منظم & DFA / NFA \\
+\hline
+مستقل از متن & PDA \\
+\hline
+وابسته به متن & LBA \\
+\hline
+نوع صفر & Turing Machine \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{رابطه شمول زبان‌ها}
+
+مجموعه زبان‌های هر دسته، زیرمجموعه دسته بالاتر
+خود است:
+
+\[
+\boxed{
+REG \subset CFL \subset CSL \subset RE
+}
+\]
+
+که در آن:
+
+\begin{itemize}
+    \item \(REG\): زبان‌های منظم
+    \item \(CFL\): زبان‌های مستقل از متن
+    \item \(CSL\): زبان‌های وابسته به متن
+    \item \(RE\): زبان‌های بازگشتی‌شمارش‌پذیر
+\end{itemize}
+
+\subsection{نکات مهم کنکوری}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{نوع زبان} & \textbf{ماشین متناظر} \\
+\hline
+Type 3 & DFA / NFA \\
+\hline
+Type 2 & PDA \\
+\hline
+Type 1 & LBA \\
+\hline
+Type 0 & Turing Machine \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{note}
+ترتیب قدرت تشخیص ماشین‌ها را به خاطر بسپارید:
+
+\[
+DFA \subset PDA \subset LBA \subset TM
+\]
+
+این رابطه بیانگر افزایش قدرت محاسباتی ماشین‌ها است.
+\end{note}
+
+\subsection{سؤال برای سنجش یادگیری}
+
+زبان زیر از چه نوعی است؟
+
+\[
+L = \{a^n b^n \mid n \geq 1\}
+\]
+
+گزینه‌ها:
+
+\begin{enumerate}
+    \item زبان منظم
+    \item زبان مستقل از متن
+    \item زبان وابسته به متن
+    \item زبان نوع صفر
+\end{enumerate}
+
+
+
+
+
+

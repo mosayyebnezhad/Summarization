@@ -1,4 +1,3 @@
-
 % ==========================================
 % Typography Configuration
 % Font: Dastkhat
@@ -7,51 +6,47 @@
 
 \usepackage{titlesec}
 
-% ------------------------------------------
-% 1. Main Persian Font
-% ------------------------------------------
-
-
 % فونت اصلی متن
 \settextfont[
     Path = {/Users/mosayyebnezhad/Library/Fonts/},
     Extension = {.ttf},
     UprightFont = {Dastkhat-Regular},
-    BoldFont = {Dastkhat-Bold}
+    BoldFont = {Dastkhat-Bold},
+    ItalicFont = {Dastkhat-Regular}
 ]{Dastkhat-Regular}
 
 % فونت تیترها
 \defpersianfont\TitleFont[
     Path = {/Users/mosayyebnezhad/Library/Fonts/},
     Extension = {.ttf},
-    UprightFont = {Dastkhat-Bold}
-]{Dastkhat-Bold}
-
+    UprightFont = {Dastkhat-SemiBold},
+    BoldFont = {Dastkhat-Bold}
+]{Dastkhat-SemiBold}
 
 % Part
 \titleformat{\part}
-  {\TitleFont\Huge}
-  {}
-  {1em}
-  {}
+    {\TitleFont\Huge}
+    {\thepart}
+    {1em}
+    {}
 
 % Section
 \titleformat{\section}
-  {\TitleFont\Large}
-  {\thesection}
-  {1em}
-  {}
+    {\TitleFont\Large}
+    {\thesection}
+    {1em}
+    {}
 
 % Subsection
 \titleformat{\subsection}
-  {\TitleFont\large}
-  {\thesubsection}
-  {1em}
-  {}
+    {\TitleFont\large}
+    {\thesubsection}
+    {1em}
+    {}
 
 % Subsubsection
 \titleformat{\subsubsection}
-  {\TitleFont\normalsize}
-  {\thesubsubsection}
-  {1em}
-  {}
+    {\TitleFont\normalsize}
+    {\thesubsubsection}
+    {1em}
+    {}
