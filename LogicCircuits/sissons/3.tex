@@ -1,0 +1,550 @@
+\subsection{گیت‌های منطقی}
+
+\subsubsection{رفتار گیت‌های پایه}
+
+گیت \lr{AND} کمینه و گیت \lr{OR} بیشینه ورودی‌ها را برمی‌گرداند و \lr{NOT} متمم نسبت به ۱ است:
+\[
+\text{\lr{AND}}(a,b)=\min(a,b),\qquad \text{\lr{OR}}(a,b)=\max(a,b),\qquad \text{\lr{NOT}}(a)=1-a
+\]
+
+\begin{center}
+\lr{
+\begin{tabular}{|c|c|c|}
+\hline
+\rl{گیت} & \rl{حالت تعیین‌کننده (یک ورودی کافی است)} & \rl{حالت دیگر}\\
+\hline
+AND & \rl{وجود ۰: خروجی ۰} & \rl{همه ۱: خروجی ۱}\\
+OR & \rl{وجود ۱: خروجی ۱} & \rl{همه ۰: خروجی ۰}\\
+NAND & \rl{وجود ۰: خروجی ۱} & \rl{همه ۱: خروجی ۰}\\
+NOR & \rl{وجود ۱: خروجی ۰} & \rl{همه ۰: خروجی ۱}\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\begin{note}
+در مدل چندمقداری با همین تعریف‌ها، $\text{\lr{NOT}}(1)=0$ و $\text{\lr{NOT}}(\tfrac12)=\tfrac12$ است.
+\end{note}
+
+\subsubsection{ویژگی‌های \lr{XOR} و \lr{XNOR}}
+
+خروجی \lr{XOR} چندورودی وقتی ۱ است که تعداد ورودی‌های ۱ \textbf{فرد} باشد. گیت \lr{XNOR} چندورودی متمم آن است.
+
+\begin{warning}
+گیت \lr{XNOR} سه‌ورودی با اعمال پی‌درپی عملگر $\odot$ یکسان نیست:
+\[
+\overline{a\oplus b\oplus c}\neq a\odot b\odot c=a\oplus b\oplus c
+\]
+در حالت کلی، زنجیره $\odot$ برای تعداد فرد متغیرها برابر \lr{XOR} و برای تعداد زوج برابر متمم \lr{XOR} است.
+\end{warning}
+
+در مدار \lr{XOR} می‌توان \textbf{تعداد زوجی} وارونگر را روی هر ورودی یا خروجی دلخواه اضافه یا حذف کرد، بدون اینکه تابع تغییر کند. تعداد فرد وارونگر، \lr{XOR} را به \lr{XNOR} تبدیل می‌کند.
+% در شکل دست‌نویس، تعداد حباب‌های مدار میانی خوانا نیست؛ قاعده کلی به‌جای آن آورده شده است.
+\[
+a\oplus b\oplus c=\overline{a}\oplus\overline{b}\oplus c=\overline{\overline{a}\oplus b\oplus c}
+\]
+
+\paragraph{ساخت \lr{XOR} با چهار گیت \lr{NAND}}
+
+\begin{center}
+\lr{
+\begin{tikzpicture}[nd/.pic={\draw (0,-0.35)--(0,0.35)--(0.35,0.35) arc(90:-90:0.35)--cycle; \draw (0.77,0) circle (0.07);}]
+\pic at (0,0) {nd};
+\pic at (2,0.9) {nd};
+\pic at (2,-0.9) {nd};
+\pic at (4,0) {nd};
+\draw (-1.5,0.18) node[left] {$a$} -- (0,0.18);
+\draw (-1.5,-0.18) node[left] {$b$} -- (0,-0.18);
+\draw (-0.8,0.18) |- (2,1.08);
+\draw (-0.8,-0.18) |- (2,-1.08);
+\draw (0.84,0) -- (1.4,0);
+\draw (1.4,0) |- (2,0.72);
+\draw (1.4,0) |- (2,-0.72);
+\draw (2.84,0.9) -- (3.4,0.9) |- (4,0.18);
+\draw (2.84,-0.9) -- (3.4,-0.9) |- (4,-0.18);
+\draw (4.84,0) -- (5.4,0) node[right] {$a\oplus b$};
+\end{tikzpicture}
+}
+\end{center}
+
+\subsection{مجموعه گیت‌های کامل}
+
+مجموعه‌ای از گیت‌ها \textbf{کامل} است اگر بتوان هر تابع منطقی را با آن ساخت. کافی است نشان دهیم \lr{NOT} و یکی از \lr{AND} یا \lr{OR} را می‌سازد. مجموعه پایه $\{\text{\lr{AND, OR, NOT}}\}$ است.
+
+\begin{center}
+\lr{
+\begin{tabular}{|c|c|}
+\hline
+\rl{نوع} & \rl{ورودی‌های در دسترس}\\
+\hline
+\rl{کامل قوی} & $a,b$\\
+\rl{کامل ضعیف} & $a,b,0,1$\\
+\rl{کامل با متمم، قوی} & $a,b,\overline{a},\overline{b}$\\
+\rl{کامل با متمم، ضعیف} & $a,b,\overline{a},\overline{b},0,1$\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+برای مثال $\{\text{\lr{AND, OR}}\}$ کامل نیست، ولی در حضور متمم ورودی‌ها کامل است.
+
+\subsubsection{کامل بودن \lr{NAND} و \lr{NOR}}
+
+هر دو گیت \lr{NAND} ($\uparrow$) و \lr{NOR} ($\downarrow$) به‌تنهایی \textbf{کامل قوی} هستند.
+
+\begin{center}
+\lr{
+\begin{tabular}{|c|c|c|}
+\hline
+\rl{تابع} & NAND & NOR\\
+\hline
+$\overline{a}$ & $a\uparrow a$ & $a\downarrow a$\\
+$ab$ & $(a\uparrow b)\uparrow(a\uparrow b)$ & $(a\downarrow a)\downarrow(b\downarrow b)$\\
+$a+b$ & $(a\uparrow a)\uparrow(b\uparrow b)$ & $(a\downarrow b)\downarrow(a\downarrow b)$\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+مدار \lr{OR} با \lr{NAND} و مدار \lr{AND} با \lr{NOR}:
+
+\begin{center}
+\lr{
+\begin{tikzpicture}[
+nd/.pic={\draw (0,-0.35)--(0,0.35)--(0.35,0.35) arc(90:-90:0.35)--cycle; \draw (0.77,0) circle (0.07);},
+nr/.pic={\draw (0,0.35) .. controls (0.4,0.35) and (0.65,0.15) .. (0.8,0) .. controls (0.65,-0.15) and (0.4,-0.35) .. (0,-0.35) .. controls (0.18,0) .. (0,0.35); \draw (0.87,0) circle (0.07);}]
+\foreach \s/\g/\w/\o/\f in {0/nd/0/0.84/{$a+b$},5/nr/0.12/0.94/{$ab$}}{
+\pic at (\s,0.7) {\g};
+\pic at (\s,-0.7) {\g};
+\pic at (\s+1.6,0) {\g};
+\foreach \y/\n in {0.7/a,-0.7/b}{
+\draw (\s-0.7,\y) node[left] {$\n$} -- (\s-0.3,\y);
+\draw (\s+\w,\y+0.18) -- (\s-0.3,\y+0.18) -- (\s-0.3,\y-0.18) -- (\s+\w,\y-0.18);
+}
+\draw (\s+\o,0.7) -- (\s+1.3,0.7) |- (\s+1.6+\w,0.18);
+\draw (\s+\o,-0.7) -- (\s+1.3,-0.7) |- (\s+1.6+\w,-0.18);
+\draw (\s+1.6+\o,0) -- (\s+2.8,0) node[right] {\f};
+}
+\end{tikzpicture}
+}
+\end{center}
+
+\subsubsection{مجموعه‌های \lr{\{AND, NOT\}} و \lr{\{OR, NOT\}}}
+
+هر دو طبق قانون دمورگان کامل قوی هستند:
+\[
+a+b=\overline{\overline{a}\,\overline{b}},\qquad ab=\overline{\overline{a}+\overline{b}}
+\]
+
+\subsubsection{مثال کامل ضعیف: \lr{\{XOR, OR\}}}
+
+با ثابت ۱ داریم $x\oplus1=\overline{x}$؛ پس \lr{NOT} ساخته می‌شود و همراه \lr{OR} مجموعه کامل است:
+
+\begin{center}
+\lr{
+\begin{tikzpicture}[g/.style={draw,minimum width=1cm,minimum height=0.8cm}]
+\node[g] (x1) at (0,0.7) {XOR};
+\node[g] (x2) at (0,-0.7) {XOR};
+\node[g] (o) at (2.2,0) {OR};
+\node[g] (x3) at (4.4,0) {XOR};
+\draw (-1.3,0.9) node[left] {$a$} -- ([yshift=2mm]x1.west);
+\draw (-1.3,0.5) node[left] {$1$} -- ([yshift=-2mm]x1.west);
+\draw (-1.3,-0.5) node[left] {$b$} -- ([yshift=2mm]x2.west);
+\draw (-1.3,-0.9) node[left] {$1$} -- ([yshift=-2mm]x2.west);
+\draw (x1.east) -- (1.2,0.7) |- ([yshift=2mm]o.west);
+\draw (x2.east) -- (1.2,-0.7) |- ([yshift=-2mm]o.west);
+\draw ([yshift=2mm]o.east) -- ([yshift=2mm]x3.west);
+\draw (3.3,-0.6) node[below] {$1$} |- ([yshift=-2mm]x3.west);
+\draw (x3.east) -- ++(0.6,0) node[right] {$ab$};
+\end{tikzpicture}
+}
+\end{center}
+
+\begin{note}
+در مجموعه $\{\text{\lr{XOR, AND}}\}$، \lr{AND} مستقیماً در دسترس است. اگر در شکل بالا گیت \lr{OR} را با \lr{AND} عوض کنیم، خروجی $a+b$ می‌شود.
+\end{note}
+
+\subsection{تبدیل گیت‌ها و پیاده‌سازی دوسطحی}
+
+\subsubsection{نمادهای معادل}
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\draw (0,-0.35)--(0,0.35)--(0.35,0.35) arc(90:-90:0.35)--cycle;
+\draw (0.77,0) circle (0.07);
+\draw (0.84,0)--(1.2,0);
+\node at (1.7,0) {$\equiv$};
+\draw (2.5,0.35) .. controls (2.9,0.35) and (3.15,0.15) .. (3.3,0) .. controls (3.15,-0.15) and (2.9,-0.35) .. (2.5,-0.35) .. controls (2.68,0) .. (2.5,0.35);
+\draw (3.3,0)--(3.7,0) node[right] {NAND};
+\foreach \y in {0.18,-0.18}{\draw (-0.4,\y)--(0,\y); \draw (2.1,\y)--(2.43,\y); \draw (2.5,\y) circle (0.07);}
+\begin{scope}[yshift=-1.2cm]
+\draw (0,0.35) .. controls (0.4,0.35) and (0.65,0.15) .. (0.8,0) .. controls (0.65,-0.15) and (0.4,-0.35) .. (0,-0.35) .. controls (0.18,0) .. (0,0.35);
+\draw (0.87,0) circle (0.07);
+\draw (0.94,0)--(1.2,0);
+\node at (1.7,0) {$\equiv$};
+\draw (2.55,-0.35)--(2.55,0.35)--(2.9,0.35) arc(90:-90:0.35)--cycle;
+\draw (3.25,0)--(3.7,0) node[right] {NOR};
+\foreach \y in {0.18,-0.18}{\draw (-0.4,\y)--(0.12,\y); \draw (2.1,\y)--(2.41,\y); \draw (2.48,\y) circle (0.07);}
+\end{scope}
+\end{tikzpicture}
+}
+\end{center}
+
+\[
+\overline{ab}=\overline{a}+\overline{b},\qquad \overline{a+b}=\overline{a}\,\overline{b}
+\]
+
+\subsubsection{تبدیل مدار به \lr{SOP} یا \lr{POS}}
+
+باید مدار به دو سطح پشت‌سرهم برسد، بدون هیچ گیت اضافی بین آن‌ها:
+\begin{itemize}
+\item \lr{SOP}: سطح اول \lr{AND} و سطح دوم \lr{OR}.
+\item \lr{POS}: سطح اول \lr{OR} و سطح دوم \lr{AND}.
+\end{itemize}
+
+برای این کار حباب‌ها را با قانون دمورگان روی مدار جابه‌جا می‌کنیم. دو حباب پشت‌سرهم روی یک سیم حذف می‌شوند.
+
+\begin{important}
+\lr{NAND-NAND} معادل \lr{AND-OR} (\lr{SOP}) و \lr{NOR-NOR} معادل \lr{OR-AND} (\lr{POS}) است:
+\[
+ab+cd=\overline{\overline{ab}\cdot\overline{cd}},\qquad (a+b)(c+d)=\overline{\overline{(a+b)}+\overline{(c+d)}}
+\]
+\end{important}
+
+\subsection{منطق سه‌حالته}
+
+\begin{center}
+\lr{
+\begin{tabular}{|c|c|}
+\hline
+\rl{مقدار} & \rl{معنی}\\
+\hline
+0 & \rl{اتصال به زمین} (GND, $V_{SS}$)\\
+1 & \rl{اتصال به تغذیه} ($V_{DD}$, $V_{CC}$)\\
+Z, Hi-Z & \rl{امپدانس بالا؛ مانند سیم قطع}\\
+X & \rl{بی‌اهمیت، نامعلوم یا تداخل (بسته به زمینه)}\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\begin{warning}
+$X$ همیشه به معنی \lr{Don't Care} نیست. در طراحی، ورودی یا خروجی بی‌اهمیت (یا ورودی نامعتبر) را نشان می‌دهد، اما در تحلیل و شبیه‌سازی می‌تواند مقدار نامعلوم ناشی از \lr{Conflict} باشد؛ مثلاً وقتی یک سیم هم‌زمان با ۰ و ۱ راه‌اندازی شود.
+\end{warning}
+
+\subsubsection{بافر سه‌حالته \lr{(Tri-State Buffer)}}
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\draw (0,-0.4)--(0,0.4)--(0.8,0)--cycle;
+\draw (-0.7,0) node[left] {$I$} -- (0,0);
+\draw (0.8,0) -- (1.5,0) node[right] {$f$};
+\draw (0.4,0.9) node[above] {$C$} -- (0.4,0.2);
+\node[right] at (2.5,0) {$C=1\Rightarrow f=I,\qquad C=0\Rightarrow f=Z$};
+\end{tikzpicture}
+}
+\end{center}
+
+عبارت بولی فقط وقتی تابع خروجی را توصیف می‌کند که خروجی ۰ یا ۱ باشد. حالت $Z$ یک مقدار منطقی نیست.
+
+\begin{important}
+خروجی گیت‌های دارای حالت $Z$ را می‌توان به هم وصل کرد، به شرط آنکه در هر لحظه \textbf{حداکثر یکی} فعال باشد. خروجی گیت‌های معمولی را نباید مستقیماً به هم وصل کرد.
+\end{important}
+
+\subsubsection{مثال ۱: وارونگرهای سه‌حالته}
+
+\begin{center}
+\lr{
+\begin{tikzpicture}[ti/.pic={\draw (0,-0.3)--(0,0.3)--(0.6,0)--cycle; \draw (0.67,0) circle (0.07);}]
+\pic at (0,1) {ti};
+\pic at (0,-1) {ti};
+\pic at (2.5,1) {ti};
+\pic at (2.5,-0.3) {ti};
+\draw (-0.6,1) node[left] {$0$} -- (0,1);
+\draw (-0.6,-1) node[left] {$\overline{a}$} -- (0,-1);
+\draw (0.3,1.6) node[above] {$b$} -- (0.3,1.15);
+\draw (0.3,-0.4) node[above] {$\overline{b}$} -- (0.3,-0.85);
+\draw (2.8,1.6) node[above] {$c$} -- (2.8,1.15);
+\draw (2.8,0.3) node[above] {$\overline{c}$} -- (2.8,-0.15);
+\draw (0.74,1) -- (1.3,1) -- (1.3,-1) -- (0.74,-1);
+\draw (1.3,-0.3) -- node[below] {$n$} (2.5,-0.3);
+\draw (1.9,1) node[left] {$1$} -- (2.5,1);
+\draw (3.24,1) -- (3.8,1) -- (3.8,-0.3) -- (3.24,-0.3);
+\draw (3.8,0.35) -- (4.4,0.35) node[right] {$f$};
+\end{tikzpicture}
+}
+\end{center}
+
+\begin{align*}
+n&=b\cdot\overline{0}+\overline{b}\cdot a=b+a\overline{b}=a+b\\
+f&=c\cdot 0+\overline{c}\cdot\overline{n}=\overline{a}\,\overline{b}\,\overline{c}=\overline{a+b+c}
+\end{align*}
+
+در هر دو گره، سیگنال‌های کنترل متمم هم‌اند؛ پس نه حالت $Z$ رخ می‌دهد و نه تداخل. کل مدار یک \lr{NOR} سه‌ورودی است.
+
+\subsubsection{مثال ۲: حالت‌های غیرمجاز}
+
+\begin{center}
+\lr{
+\begin{tikzpicture}[ti/.pic={\draw (0,-0.3)--(0,0.3)--(0.6,0)--cycle; \draw (0.67,0) circle (0.07);}]
+\node[draw,minimum height=0.8cm] (g) at (-1,0.8) {AND};
+\pic at (0.3,0.8) {ti};
+\pic at (0.3,-0.8) {ti};
+\pic at (2.3,0) {ti};
+\draw (-2.2,1) node[left] {$a$} -- ([yshift=2mm]g.west);
+\draw (-2.2,0.6) node[left] {$b$} -- ([yshift=-2mm]g.west);
+\draw (g.east) -- (0.3,0.8);
+\draw (-0.3,-0.8) node[left] {$c$} -- (0.3,-0.8);
+\draw (0.6,1.4) node[above] {$c$} -- (0.6,0.95);
+\draw (0.6,-0.2) node[above] {$a$} -- (0.6,-0.65);
+\draw (1.04,0.8) -- (1.7,0.8) -- (1.7,-0.8) -- (1.04,-0.8);
+\draw (1.7,0) -- (2.3,0);
+\draw (3.04,0) -- (3.6,0) node[right] {$out$};
+\end{tikzpicture}
+}
+\end{center}
+
+\begin{center}
+\lr{
+\begin{tabular}{|c|cccc|}
+\hline
+$b\backslash ac$ & 00 & 01 & 11 & 10\\
+\hline
+0 & X & 0 & X & 0\\
+1 & X & 0 & 1 & 0\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\begin{itemize}
+\item $a=c=0$: هیچ گیتی فعال نیست و ورودی وارونگر شناور \lr{(Z)} می‌ماند.
+\item $a=c=1$ و $b=0$: یک گیت ۱ و دیگری ۰ را راه‌اندازی می‌کند (\lr{Conflict}).
+\end{itemize}
+
+اگر تضمین شود این ورودی‌ها هرگز اعمال نمی‌شوند، می‌توان آن‌ها را \lr{Don't Care} گرفت و نتیجه می‌شود:
+\[
+out=ac
+\]
+
+\begin{warning}
+تداخل می‌تواند به جریان زیاد و آسیب مدار منجر شود. خانه‌های $X$ را فقط وقتی در ساده‌سازی استفاده کنید که اعمال نشدن آن ورودی‌ها تضمین شده باشد.
+\end{warning}
+
+\subsection{مقاومت‌ها و خروجی‌های ویژه}
+
+\subsubsection{مقاومت \lr{Pull-Up} و \lr{Pull-Down}}
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\draw[->] (0,0) node[left] {$a$} -- (2,0) node[right] {$f$};
+\draw (1,0) -- (1,0.3) (0.85,0.3) rectangle (1.15,1) (1,1) -- (1,1.3);
+\draw (0.7,1.3) -- (1.3,1.3) node[right] {$V_{DD}$};
+\draw[->] (4,0) node[left] {$a$} -- (6,0) node[right] {$f$};
+\draw (5,0) -- (5,-0.3) (4.85,-0.3) rectangle (5.15,-1) (5,-1) -- (5,-1.3);
+\draw (4.7,-1.3) -- (5.3,-1.3) (4.82,-1.42) -- (5.18,-1.42) (4.93,-1.54) -- (5.07,-1.54);
+\node at (1,-0.5) {Pull-Up};
+\node at (5,0.5) {Pull-Down};
+\end{tikzpicture}
+}
+\end{center}
+
+وقتی $a$ مقدار ۰ یا ۱ را راه‌اندازی می‌کند، $f=a$ است. وقتی $a=Z$ باشد، مقاومت سطح خط را تعیین می‌کند: \lr{Pull-Up} آن را ۱ و \lr{Pull-Down} آن را ۰ می‌کند.
+
+\subsubsection{خروجی \lr{Open Collector} و \lr{Open Drain}}
+
+خروجی این گیت‌ها فقط ۰ یا $Z$ است و خودش نمی‌تواند ۱ تولید کند. برای داشتن سطح ۱ به مقاومت \lr{Pull-Up} نیاز است. \lr{Open Collector} مربوط به ترانزیستور \lr{BJT} و \lr{Open Drain} مربوط به \lr{MOSFET} است.
+
+\begin{important}
+اگر خروجی چند گیت \lr{Open Collector} (از هر نوع) به هم و به یک \lr{Pull-Up} وصل شود، \lr{Wired-AND} ساخته می‌شود. برای دو گیت \lr{NAND}:
+\[
+f=\overline{ab}\cdot\overline{cd}=\overline{ab+cd}
+\]
+\end{important}
+
+\subsection{ترانزیستور به‌عنوان سوئیچ و منطق \lr{CMOS}}
+
+\begin{center}
+\lr{
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rl{سوئیچ} & \rl{شرط هدایت} & \rl{عبور خوب} & \rl{عبور ضعیف}\\
+\hline
+NMOS & $G=1$ & 0 & 1\\
+PMOS & $G=0$ & 1 & 0\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+کانال \lr{MOS} در مدل سوئیچی \textbf{دوطرفه} است.
+
+\subsubsection{گیت‌های \lr{CMOS}}
+
+شبکه بالا \lr{(Pull-Up)} از \lr{PMOS} و شبکه پایین \lr{(Pull-Down)} از \lr{NMOS} ساخته می‌شود. این دو \textbf{دوگان} یکدیگرند: سری در یکی معادل موازی در دیگری است.
+
+\begin{center}
+\lr{
+\begin{tikzpicture}[
+nm/.pic={\draw (0,0.4)--(0,0.2)--(-0.2,0.2)--(-0.2,-0.2)--(0,-0.2)--(0,-0.4) (-0.32,0.2)--(-0.32,-0.2) (-0.32,0)--(-0.6,0);},
+pm/.pic={\draw (0,0.4)--(0,0.2)--(-0.2,0.2)--(-0.2,-0.2)--(0,-0.2)--(0,-0.4) (-0.32,0.2)--(-0.32,-0.2) (-0.46,0)--(-0.6,0); \draw (-0.39,0) circle (0.07);}]
+\pic at (0,3.2) {pm};
+\pic at (0,2.2) {pm};
+\pic at (2,2.7) {pm};
+\pic at (0,0.6) {nm};
+\pic at (2,0.6) {nm};
+\pic at (1,-0.6) {nm};
+\node[left] at (-0.6,3.2) {$a$};
+\node[left] at (-0.6,2.2) {$b$};
+\node[left] at (1.4,2.7) {$c$};
+\node[left] at (-0.6,0.6) {$a$};
+\node[left] at (1.4,0.6) {$b$};
+\node[left] at (0.4,-0.6) {$c$};
+\draw (0,3.6)--(0,3.8)--(2,3.8)--(2,3.1);
+\draw (1,3.8)--(1,4.1) node[above] {$V_{DD}$};
+\draw (0,2.8)--(0,2.6);
+\draw (0,1.8)--(0,1) (2,2.3)--(2,1) (0,1.4)--(3,1.4) node[right] {$f$};
+\draw (0,0.2)--(0,0)--(2,0)--(2,0.2) (1,0)--(1,-0.2);
+\draw (0.7,-1)--(1.3,-1) node[right] {$V_{SS}$};
+\end{tikzpicture}
+}
+\end{center}
+
+\[
+\text{\rl{شبکه پایین: }}(a+b)c\;\Rightarrow\;f=0,\qquad f=\overline{(a+b)c}=\overline{a}\,\overline{b}+\overline{c}
+\]
+
+\begin{important}
+یک طبقه \lr{CMOS} ایستا ذاتاً تابع \textbf{وارون‌کننده} می‌سازد. برای تابع $f$، شبکه \lr{NMOS} از روی $\overline{f}$ طراحی می‌شود (\lr{AND} سری و \lr{OR} موازی) و شبکه \lr{PMOS} دوگان آن است. برای ساخت $(a+b)c$ یک وارونگر در خروجی لازم است.
+\end{important}
+
+\subsubsection{گیت انتقال \lr{(Transmission Gate)}}
+
+اتصال موازی \lr{NMOS} و \lr{PMOS} با کنترل‌های متمم است. ضعف هر ترانزیستور را دیگری جبران می‌کند، در نتیجه ۰ و ۱ هر دو خوب عبور می‌کنند.
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\draw (0,-0.4)--(0,0.4)--(1.2,-0.4)--(1.2,0.4)--cycle;
+\draw (-0.6,0) node[left] {$in$} -- (0,0);
+\draw (1.2,0) -- (1.8,0) node[right] {$out$};
+\draw (0.6,0.8) node[above] {$C$} -- (0.6,0);
+\draw (0.6,-0.8) node[below] {$\overline{C}$} -- (0.6,-0.14);
+\draw (0.6,-0.07) circle (0.07);
+\node[right] at (2.9,0) {$C=1\Rightarrow out=in,\qquad C=0\Rightarrow out=Z$};
+\end{tikzpicture}
+}
+\end{center}
+
+\subsection{مخاطره \lr{(Hazard)}}
+
+نابرابری تأخیر مسیرها باعث رقابت سیگنال‌ها \lr{(Race)} می‌شود و ممکن است یک پالس ناخواسته \lr{(Glitch)}، مثبت یا منفی، در خروجی ایجاد کند. \lr{Hazard} امکان بروز این پالس است.
+
+این مسئله به‌ویژه در مدارهای ترتیبی \textbf{آسنکرون} اهمیت دارد، چون \lr{Glitch} می‌تواند حالت مدار را تغییر دهد. در مدارهای سنکرون، خروجی معمولاً پس از پایدار شدن نمونه‌برداری می‌شود.
+
+\subsubsection{انواع مخاطره}
+
+\begin{itemize}
+\item \textbf{مخاطره منطقی} \lr{(Logic Hazard)}: ناشی از ساختار پیاده‌سازی است و بحث اصلی ما تغییر \textbf{یک ورودی} است. در جزوه کلاسی با عنوان \lr{Potential Hazard} آمده است.
+\item \textbf{مخاطره تابعی} \lr{(Function Hazard)}: ناشی از تغییر هم‌زمان \textbf{بیش از یک ورودی} است، از خود تابع نشأت می‌گیرد و خارج از این بحث است.
+\end{itemize}
+
+\begin{center}
+\lr{
+\begin{tikzpicture}[every node/.style={draw},level distance=1.3cm,
+level 1/.style={sibling distance=5cm},level 2/.style={sibling distance=3cm}]
+\node {Logic Hazard}
+child {node {Static}
+child {node {Static-0 (POS)}}
+child {node {Static-1 (SOP)}}}
+child {node {Dynamic}};
+\end{tikzpicture}
+}
+\end{center}
+
+\begin{center}
+\lr{
+\begin{tikzpicture}[yscale=0.7]
+\draw (0,0)--(1,0)--(1,1)--(1.5,1)--(1.5,0)--(2.5,0);
+\node at (1.25,-0.6) {Static-0};
+\draw (4,1)--(5,1)--(5,0)--(5.5,0)--(5.5,1)--(6.5,1);
+\node at (5.25,-0.6) {Static-1};
+\draw (0,-2)--(0.7,-2)--(0.7,-3)--(1.1,-3)--(1.1,-2)--(1.5,-2)--(1.5,-3)--(2.5,-3);
+\node at (1.25,-3.6) {Dynamic $1\to0$};
+\draw (4,-3)--(4.7,-3)--(4.7,-2)--(5.1,-2)--(5.1,-3)--(5.5,-3)--(5.5,-2)--(6.5,-2);
+\node at (5.25,-3.6) {Dynamic $0\to1$};
+\end{tikzpicture}
+}
+\end{center}
+
+\subsubsection{مخاطره ایستا و رفع آن}
+
+در مخاطره ایستا خروجی باید ثابت بماند، ولی لحظه‌ای تغییر می‌کند. مثلاً در $f=ab+\overline{a}c$ با $b=c=1$، هنگام تغییر $a$ از ۱ به ۰، جمله $ab$ ممکن است پیش از فعال شدن $\overline{a}c$ خاموش شود:
+
+\begin{center}
+\lr{
+\begin{tikzpicture}[yscale=0.5]
+\draw (0,6)--(2,6)--(2,5)--(6,5); \node[left] at (0,5.5) {$a$};
+\draw (0,4)--(2.5,4)--(2.5,3)--(6,3); \node[left] at (0,3.5) {$ab$};
+\draw (0,1)--(3.2,1)--(3.2,2)--(6,2); \node[left] at (0,1.5) {$\overline{a}c$};
+\draw (0,0)--(3,0)--(3,-1)--(3.7,-1)--(3.7,0)--(6,0); \node[left] at (0,-0.5) {$f$};
+\end{tikzpicture}
+}
+\end{center}
+
+\paragraph{روش رفع با جدول کارنو}
+در مدار دوسطحی، اگر دو ۱ مجاور (برای \lr{SOP}) یا دو ۰ مجاور (برای \lr{POS}) در هیچ دسته مشترکی نباشند، گذار بین آن‌ها مخاطره دارد. یک دسته اضافی برای پوشش آن‌ها می‌افزاییم. در مثال بالا:
+\[
+f=ab+\overline{a}c+bc
+\]
+
+\begin{important}
+پیاده‌سازی دوسطحی \lr{SOP} شامل \textbf{همه \lr{Prime Implicant}ها} برای تغییر تک‌ورودی مخاطره ندارد. برای رفع مخاطره ایستا الزاماً به همه آن‌ها نیاز نیست؛ کافی است هر جفت ۱ مجاور در حداقل یک دسته مشترک باشد. برای \lr{POS} همین قاعده درباره ۰ها و \lr{Prime Implicate}ها برقرار است.
+\end{important}
+
+\subsubsection{مثال: انتخاب \lr{Don't Care} و هزینه}
+
+در جدول زیر سطرها $ab$ و ستون‌ها $cd$ هستند:
+
+\begin{center}
+\lr{
+\begin{tabular}{|c|cccc|}
+\hline
+$ab\backslash cd$ & 00 & 01 & 11 & 10\\
+\hline
+00 & 1 & 1 & 1 & 1\\
+01 & 0 & 0 & 0 & 0\\
+11 & 0 & 0 & 1 & 1\\
+10 & 0 & 0 & X & X\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\textbf{الف)} با گرفتن $X=1$ و پوشش همه ۱های مجاور:
+\[
+f=\overline{a}\,\overline{b}+ac+\overline{b}c,\qquad GI=2+2+2+3=9
+\]
+
+\textbf{ب)} با گرفتن $X=0$:
+% عبارت دست‌نویس شبیه abd خوانده می‌شود؛ طبق جدول و مقدار GI=7 باید abc باشد.
+\[
+f=\overline{a}\,\overline{b}+abc,\qquad GI=2+3+2=7
+\]
+
+بنابراین از این دو، گزینه «ب» بهتر است (بدون احتساب وارونگرها).
+
+\begin{note}
+اگر ورودی‌های \lr{Don't Care} هرگز اعمال نشوند، گذار به آن‌ها هم اهمیتی ندارد. در این صورت $f=\overline{a}\,\overline{b}+ac$ با $GI=6$ کافی است. جمله $\overline{b}c$ در گزینه «الف» فقط وقتی لازم است که گذار به آن خانه‌ها ممکن باشد و خروجی باید در آن‌ها ۱ بماند.
+\end{note}
+
+\subsubsection{مخاطره پویا \lr{(Dynamic Hazard)}}
+
+یک ورودی تغییر می‌کند و خروجی که باید فقط \textbf{یک بار} عوض شود (۰ به ۱ یا ۱ به ۰)، چند بار تغییر می‌کند؛ مانند $1\to0\to1\to0$.
+
+\begin{note}
+مخاطره پویا معمولاً در مدارهای چندسطحی و در اثر وجود چند مسیر (دست‌کم سه مسیر) با تأخیرهای متفاوت از یک ورودی تا خروجی رخ می‌دهد.
+\end{note}

@@ -1,0 +1,877 @@
+\subsection{مدارهای ترکیبی \lr{(Combinational Circuits)}}
+
+مدار ترکیبی مداری \textbf{بدون حافظه} است. خروجی آن در هر لحظه (پس از گذشت تأخیر انتشار) فقط به ورودی‌های فعلی وابسته است.
+
+\subsubsection{مدار رأی اکثریت \lr{(Majority / Voter)}}
+
+اگر خروجی وقتی ۱ شود که دست‌کم $k$ ورودی از $n$ ورودی ۱ باشند، عبارت \lr{SOP} کمینه از تمام ضرب‌های $k$تایی متغیرها تشکیل می‌شود. برای چهار ورودی و $k=2$ (دست‌کم نصف ورودی‌ها):
+\[
+w=ab+ac+ad+bc+bd+cd,\qquad \binom{4}{2}=6
+\]
+بنابراین با تعریف «دست‌کم نصف»، تعداد جملات برابر است با:
+\[
+\text{\lr{Count}}=\binom{n}{\lceil n/2\rceil}
+\]
+
+\begin{warning}
+برای $n$ زوج، «دست‌کم نصف» با «اکثریت اکید» (بیش از نصف) فرق دارد. در اکثریت اکید $k=\lfloor n/2\rfloor+1$ است؛ مثلاً برای چهار ورودی:
+\[
+w=abc+abd+acd+bcd
+\]
+برای $n$ فرد هر دو تعریف یکسان‌اند. حتماً تعریف صورت سؤال را بررسی کنید.
+\end{warning}
+
+\begin{note}
+تعداد جملات \lr{SOP} کمینه را با تعداد مینترم‌ها اشتباه نگیرید. تعداد مینترم‌ها $\sum_{i=k}^{n}\binom{n}{i}$ است که برای $n=4$ و $k=2$ برابر ۱۱ می‌شود.
+\end{note}
+
+\subsubsection{رمزگشای \lr{BCD} به \lr{7-Segment}}
+
+هر رقم دهدهی مجموعه‌ای از \lr{LED}ها را روشن می‌کند. هر قطعه ($a$ تا $g$) یک تابع چهارمتغیره از رقم \lr{BCD} است. برای طراحی، جدول درستی را تشکیل داده و \lr{SOP} یا \lr{POS} هر قطعه را به دست می‌آوریم.
+
+\begin{center}
+\lr{
+\begin{tikzpicture}[line width=2pt]
+\draw (0.15,3) -- (1.35,3) node[midway,above] {$a$};
+\draw (1.5,2.85) -- (1.5,1.65) node[midway,right] {$b$};
+\draw (1.5,1.35) -- (1.5,0.15) node[midway,right] {$c$};
+\draw (0.15,0) -- (1.35,0) node[midway,below] {$d$};
+\draw (0,1.35) -- (0,0.15) node[midway,left] {$e$};
+\draw (0,2.85) -- (0,1.65) node[midway,left] {$f$};
+\draw (0.15,1.5) -- (1.35,1.5) node[midway,above] {$g$};
+\end{tikzpicture}
+\qquad
+\begin{tabular}{|c|c|}
+\hline
+\rl{رقم} & \rl{قطعه‌های روشن}\\
+\hline
+0 & $a\,b\,c\,d\,e\,f$\\
+1 & $b\,c$\\
+2 & $a\,b\,d\,e\,g$\\
+3 & $a\,b\,c\,d\,g$\\
+4 & $b\,c\,f\,g$\\
+5 & $a\,c\,d\,f\,g$\\
+6 & $a\,c\,d\,e\,f\,g$\\
+7 & $a\,b\,c$\\
+8 & $a\,b\,c\,d\,e\,f\,g$\\
+9 & $a\,b\,c\,d\,f\,g$\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+با فرض ورودی $ABCD$ ($A$ پرارزش)، خروجی فعال‌بالا و \lr{Don't Care} بودن ۱۰ تا ۱۵:
+\begin{align*}
+a&=A+C+BD+\overline{B}\,\overline{D}\\
+b&=\overline{B}+\overline{C}\,\overline{D}+CD\\
+c&=B+\overline{C}+D\\
+d&=A+\overline{B}\,\overline{D}+\overline{B}C+C\overline{D}+B\overline{C}D\\
+e&=\overline{B}\,\overline{D}+C\overline{D}\\
+f&=A+\overline{C}\,\overline{D}+B\overline{C}+B\overline{D}\\
+g&=A+B\overline{C}+\overline{B}C+C\overline{D}
+\end{align*}
+
+\subsection{مقایسه‌کننده \lr{(Comparator)}}
+
+\subsubsection{مقایسه‌کننده یک‌بیتی و دوبیتی}
+
+\[
+G=a\overline{b}\;(a>b),\qquad L=\overline{a}b\;(a<b),\qquad E=a\odot b=ab+\overline{a}\,\overline{b}\;(a=b)
+\]
+
+همواره دقیقاً یکی از سه خروجی برابر ۱ است؛ پس هر خروجی از دو خروجی دیگر ساخته می‌شود:
+\[
+G=\overline{L+E},\qquad L=\overline{G+E},\qquad E=\overline{L+G}
+\]
+
+برای $A=a_2a_1$ و $B=b_2b_1$، ابتدا بیت پرارزش مقایسه می‌شود و فقط در صورت تساوی آن، نوبت به بیت بعدی می‌رسد:
+\begin{align*}
+E&=(a_2\odot b_2)(a_1\odot b_1)\\
+G&=a_2\overline{b_2}+(a_2\odot b_2)\,a_1\overline{b_1}\\
+L&=\overline{a_2}b_2+(a_2\odot b_2)\,\overline{a_1}b_1
+\end{align*}
+
+\subsubsection{تراشه مقایسه‌کننده و اتصال آبشاری}
+
+تراشه مقایسه‌کننده علاوه بر $A$ و $B$، سه ورودی $g,e,l$ دارد که نتیجه بیت‌های کم‌ارزش‌تر را دریافت می‌کنند:
+\begin{itemize}
+\item اگر $A>B$ باشد، $G=1$ و اگر $A<B$ باشد، $L=1$ است.
+\item اگر $A=B$ باشد، نتیجه از ورودی‌های آبشاری می‌آید: $G=g$، $E=e$ و $L=l$.
+\end{itemize}
+
+برای مقایسه دو عدد ۸ بیتی، خروجی‌های تراشه کم‌ارزش به ورودی‌های آبشاری تراشه پرارزش وصل می‌شوند:
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\node[draw,minimum width=2.2cm,minimum height=2cm] (lo) at (0,0) {4-bit Comp};
+\node[draw,minimum width=2.2cm,minimum height=2cm] (hi) at (5,0) {4-bit Comp};
+\draw[->] (-2.2,0.4) node[left] {$A_{3:0}$} -- ([yshift=4mm]lo.west);
+\draw[->] (-2.2,-0.4) node[left] {$B_{3:0}$} -- ([yshift=-4mm]lo.west);
+\draw[->] (5,2) node[above] {$A_{7:4},\,B_{7:4}$} -- (hi.north);
+\draw[->] ([yshift=6mm]lo.east) -- node[above,near start] {$G$} (2,0.6) -- (2,-1.4) -| ([xshift=-6mm]hi.south);
+\draw[->] (lo.east) -- node[above,near start] {$E$} (1.7,0) -- (1.7,-1.7) -| (hi.south);
+\draw[->] ([yshift=-6mm]lo.east) -- node[above,near start] {$L$} (1.4,-0.6) -- (1.4,-2) -| ([xshift=6mm]hi.south);
+\draw[->] ([yshift=6mm]hi.east) -- ++(1,0) node[right] {$G$};
+\draw[->] (hi.east) -- ++(1,0) node[right] {$E$};
+\draw[->] ([yshift=-6mm]hi.east) -- ++(1,0) node[right] {$L$};
+\draw[->] (-1.8,-2) node[left] {$g,e,l=0,1,0$} -| (lo.south);
+\end{tikzpicture}
+}
+\end{center}
+
+\subsubsection{استراتژی \lr{Bit-Slice}}
+
+یک سلول یکسان برای هر بیت طراحی و تکرار می‌شود. سلول $i$ نتیجه «گذشته» (بیت‌های پرارزش‌تر) را می‌گیرد، بیت‌های «حال» ($a_i,b_i$) را بررسی می‌کند و نتیجه را به مرحله «آینده» می‌فرستد.
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\node[draw,minimum width=2.4cm,minimum height=1.8cm] (s) at (0,0) {Slice $i$};
+\draw[->] (-0.6,1.7) node[above] {$a_i$} -- ([xshift=-6mm]s.north);
+\draw[->] (0.6,1.7) node[above] {$b_i$} -- ([xshift=6mm]s.north);
+\draw[->] (-2.6,0.5) node[left] {$E_{i+1}$} -- ([yshift=5mm]s.west);
+\draw[->] (-2.6,0) node[left] {$L_{i+1}$} -- (s.west);
+\draw[->] (-2.6,-0.5) node[left] {$G_{i+1}$} -- ([yshift=-5mm]s.west);
+\draw[->] ([yshift=5mm]s.east) -- ++(1.4,0) node[right] {$E_i$};
+\draw[->] (s.east) -- ++(1.4,0) node[right] {$L_i$};
+\draw[->] ([yshift=-5mm]s.east) -- ++(1.4,0) node[right] {$G_i$};
+\end{tikzpicture}
+}
+\end{center}
+
+در جهت \lr{MSB} به \lr{LSB}:
+\begin{align*}
+E_i&=E_{i+1}\,(a_i\odot b_i)\\
+L_i&=L_{i+1}+E_{i+1}\,\overline{a_i}b_i\\
+G_i&=G_{i+1}+E_{i+1}\,a_i\overline{b_i}
+\end{align*}
+مقدار اولیه در سمت \lr{MSB} برابر $(E,L,G)=(1,0,0)$ است.
+
+می‌توان مقایسه را در جهت \lr{LSB} به \lr{MSB} نیز ساخت. در این حالت بیت پرارزش‌تر می‌تواند نتیجه قبلی را تغییر دهد:
+\begin{align*}
+E_i&=E_{i-1}\,(a_i\odot b_i)\\
+L_i&=\overline{a_i}b_i+(a_i\odot b_i)\,L_{i-1}\\
+G_i&=a_i\overline{b_i}+(a_i\odot b_i)\,G_{i-1}
+\end{align*}
+
+\begin{warning}
+در رابطه $G_i$ جمله انتقالی $G_{i+1}$ است، نه $L_{i+1}$. همچنین $L$ با $\overline{a_i}b_i$ و $G$ با $a_i\overline{b_i}$ ساخته می‌شود.
+\end{warning}
+
+\subsection{جمع‌کننده و تفریق‌کننده}
+
+\subsubsection{نیم‌جمع‌کننده \lr{(Half Adder)}}
+
+\[
+S=x\oplus y,\qquad C=xy
+\]
+
+اگر وزن بیت‌های ورودی $2^n$ باشد، وزن $S$ برابر $2^n$ و وزن $C$ برابر $2^{n+1}$ است.
+
+\begin{note}
+\lr{HA} \textbf{کامل ضعیف} است، یعنی به کمک ثابت ۱ می‌توان با آن هر تابعی ساخت: خروجی $C$ عمل \lr{AND} را می‌دهد و با $y=1$ خروجی $S=\overline{x}$ عمل \lr{NOT} را.
+\end{note}
+
+مثال تحلیل شبکه‌ای از سه \lr{HA}:
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\node[draw,minimum width=1.2cm,minimum height=1.2cm] (a) at (0,0) {HA1};
+\node[draw,minimum width=1.2cm,minimum height=1.2cm] (b) at (4,0) {HA2};
+\node[draw,minimum width=1.2cm,minimum height=1.2cm] (c) at (4,-2.2) {HA3};
+\draw[->] (-1.5,0.3) node[left] {$x$} -- ([yshift=3mm]a.west);
+\draw[->] (-1.5,-0.3) node[left] {$y$} -- ([yshift=-3mm]a.west);
+\draw[->] ([yshift=3mm]a.east) -- node[above] {$x\oplus y$} ([yshift=3mm]b.west);
+\draw[->] ([yshift=-3mm]a.east) -- node[above] {$xy$} (2,-0.3) |- ([yshift=3mm]c.west);
+\draw[->] (-1.5,-2.5) node[left] {$z$} -- ([yshift=-3mm]c.west);
+\draw[->] (2.5,-2.5) |- ([yshift=-3mm]b.west);
+\fill (2.5,-2.5) circle (1.5pt);
+\draw[->] ([yshift=3mm]b.east) -- ++(0.8,0) node[right] {$x\oplus y\oplus z$};
+\draw[->] ([yshift=-3mm]b.east) -- ++(0.8,0) node[right] {$z(x\oplus y)$};
+\draw[->] ([yshift=3mm]c.east) -- ++(0.8,0) node[right] {$z\oplus xy$};
+\draw[->] ([yshift=-3mm]c.east) -- ++(0.8,0) node[right] {$xyz$};
+\end{tikzpicture}
+}
+\end{center}
+
+که در آن $z\oplus xy=xy\overline{z}+\overline{x}z+\overline{y}z$ است.
+
+\subsubsection{تمام‌جمع‌کننده \lr{(Full Adder)}}
+
+\[
+S=x\oplus y\oplus z,\qquad C=xy+xz+yz=\text{\lr{Majority}}(x,y,z)
+\]
+
+\lr{FA} با دو \lr{HA} و یک گیت \lr{OR} ساخته می‌شود:
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\node[draw,minimum width=1.2cm,minimum height=1.2cm] (a) at (0,0) {HA};
+\node[draw,minimum width=1.2cm,minimum height=1.2cm] (b) at (3.5,0) {HA};
+\node[draw,minimum width=1cm,minimum height=0.8cm] (o) at (6,-1.5) {OR};
+\draw[->] (-1.5,0.3) node[left] {$x$} -- ([yshift=3mm]a.west);
+\draw[->] (-1.5,-0.3) node[left] {$y$} -- ([yshift=-3mm]a.west);
+\draw[->] ([yshift=3mm]a.east) -- node[above] {$x\oplus y$} ([yshift=3mm]b.west);
+\draw[->] (-1.5,-2.2) node[left] {$z$} -- (2,-2.2) |- ([yshift=-3mm]b.west);
+\draw[->] ([yshift=-3mm]a.east) -- node[above] {$xy$} (1.5,-0.3) |- ([yshift=-2mm]o.west);
+\draw[->] ([yshift=3mm]b.east) -- ++(2.5,0) node[right] {$S$};
+\draw[->] ([yshift=-3mm]b.east) -- (4.8,-0.3) |- ([yshift=2mm]o.west);
+\draw[->] (o.east) -- ++(0.7,0) node[right] {$C_{out}$};
+\end{tikzpicture}
+}
+\end{center}
+
+\[
+C_{out}=xy+(x\oplus y)z=xy+xz+yz
+\]
+
+\begin{important}
+دو ورودی گیت \lr{OR} هیچ‌گاه هم‌زمان ۱ نمی‌شوند: $xy\cdot(x\oplus y)z=0$. بنابراین می‌توان \lr{OR} را با \lr{XOR} جایگزین کرد. در حالت کلی:
+\[
+AB=0\;\Longrightarrow\;A\oplus B=A+B
+\]
+\end{important}
+
+\begin{important}
+هر دو خروجی \lr{FA} \textbf{خوددوگان} \lr{(Self-Dual)} هستند؛ یعنی با \lr{NOT} کردن هر سه ورودی، هر دو خروجی \lr{NOT} می‌شوند:
+\[
+S(\overline{x},\overline{y},\overline{z})=\overline{S(x,y,z)},\qquad C(\overline{x},\overline{y},\overline{z})=\overline{C(x,y,z)}
+\]
+نتیجه کاربردی (انتقال وارونگرها):
+\[
+\overline{S(\overline{x},\overline{y},z)}=S(x,y,\overline{z}),\qquad C(\overline{x},\overline{y},z)=\overline{C(x,y,\overline{z})}
+\]
+\end{important}
+
+\subsubsection{جمع‌کننده \lr{Ripple Carry (RCA)} و جمع/تفریق‌کننده}
+
+در \lr{RCA} رقم نقلی هر \lr{FA} به ورودی نقلی \lr{FA} بعدی می‌رود. تفریق با مکمل ۲ انجام می‌شود:
+\[
+A-B=A+\overline{B}+1
+\]
+با یک خط کنترل $M$ که به $C_0$ و به \lr{XOR} هر بیت $B$ وصل می‌شود، یک مدار هر دو عمل را انجام می‌دهد ($M=0$ جمع و $M=1$ تفریق).
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\foreach \i in {0,1,2,3}{
+\pgfmathsetmacro{\x}{7.5-2.5*\i}
+\node[draw,minimum width=1.3cm,minimum height=0.9cm] (f\i) at (\x,0) {FA};
+\node[draw,circle,inner sep=1pt] (x\i) at (\x+0.35,1.2) {$\oplus$};
+\draw[->] (\x-0.35,2.4) node[above] {$a_{\i}$} -- (\x-0.35,0.45);
+\draw[->] (\x+0.2,2.4) node[above] {$b_{\i}$} -- (\x+0.2,1.42);
+\draw[->] (x\i.south) -- (\x+0.35,0.45);
+\draw (\x+0.6,1.9) -- (\x+0.6,1.42);
+\draw[->] (\x+0.6,1.42) -- (x\i);
+\draw[->] (f\i.south) -- ++(0,-0.7) node[below] {$S_{\i}$};
+}
+\draw (1.0,1.9) -- (9.2,1.9) node[right] {$M$};
+\draw[->] (9.2,1.9) |- node[right,near start] {$C_0=M$} (f0.east);
+\draw[->] (f0.west) -- node[above] {$C_1$} (f1.east);
+\draw[->] (f1.west) -- node[above] {$C_2$} (f2.east);
+\draw[->] (f2.west) -- node[above] {$C_3$} (f3.east);
+\draw[->] (f3.west) -- ++(-0.8,0) node[left] {$C_4$};
+\end{tikzpicture}
+}
+\end{center}
+
+\subsubsection{ساخت مقایسه‌کننده با جمع‌کننده}
+
+با محاسبه $A+\overline{B}+1$ (یعنی $C_0=1$) برای دو عدد \textbf{بدون علامت} داریم:
+\begin{align*}
+E&=\overline{S_3+S_2+S_1+S_0}&&\text{\rl{(\lr{NOR} بیت‌های حاصل)}}\\
+L&=\overline{C_4}\\
+G&=\overline{E+L}=C_4\,\overline{E}
+\end{align*}
+
+\begin{warning}
+$C_4=1$ به معنی $A\geq B$ است، نه فقط $A>B$. برای تشخیص $A>B$ باید حالت تساوی را نیز حذف کرد.
+\end{warning}
+
+برای اعداد \textbf{علامت‌دار} (مکمل ۲)، با $N=S_3$ و سرریز $V=C_4\oplus C_3$:
+\[
+N\oplus V=1\Rightarrow A<B,\qquad N\oplus V=0\Rightarrow A\geq B
+\]
+
+\begin{important}
+پس از تفریق $A-B$:
+\begin{center}
+\lr{
+\begin{tabular}{|c|c|c|}
+\hline
+\rl{نوع اعداد} & $A<B$ & $A=B$\\
+\hline
+\rl{بدون علامت} & $\overline{C_4}=1$ & $S=0$\\
+\rl{علامت‌دار} & $S_3\oplus V=1$ & $S=0$\\
+\hline
+\end{tabular}
+}
+\end{center}
+\end{important}
+
+\subsubsection{مدارهای تفریق‌کننده}
+
+\paragraph{نیم‌تفریق‌کننده \lr{(Half Subtractor)}}
+برای $x-y$، خروجی $D$ تفاضل \lr{(Difference)} و $B$ قرض \lr{(Borrow)} است:
+\[
+D=x\oplus y,\qquad B=\overline{x}\,y
+\]
+$B=1$ اگر و تنها اگر $x<y$ باشد.
+
+\paragraph{تمام‌تفریق‌کننده \lr{(Full Subtractor)}}
+برای $x-y-z=x-(y+z)$، که $z$ قرض ورودی است:
+\[
+D=x\oplus y\oplus z,\qquad B=\overline{x}y+\overline{x}z+yz
+\]
+$B=1$ اگر و تنها اگر $x<y+z$ باشد.
+
+ساخت \lr{FS} با دو \lr{HS} و یک \lr{OR} مانند ساخت \lr{FA} است:
+\[
+B=\overline{x}y+\overline{(x\oplus y)}\,z
+\]
+
+\begin{important}
+با \lr{NOT} کردن ورودی $x$ و خروجی مجموع، \lr{HA} به \lr{HS} و \lr{FA} به \lr{FS} تبدیل می‌شود. خروجی نقلی بدون تغییر، همان قرض است.
+\end{important}
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\node[draw,minimum width=1.8cm,minimum height=1.6cm] (f) at (0,0) {FA / HA};
+\node[draw,inner sep=2pt] (n1) at (-2,0.5) {NOT};
+\node[draw,inner sep=2pt] (n2) at (2.2,0.5) {NOT};
+\draw[->] (-3.2,0.5) node[left] {$x$} -- (n1);
+\draw[->] (n1) -- ([yshift=5mm]f.west);
+\draw[->] (-3.2,0) node[left] {$y$} -- (f.west);
+\draw[->] (-3.2,-0.5) node[left] {$z$ (FS)} -- ([yshift=-5mm]f.west);
+\draw[->] ([yshift=5mm]f.east) -- node[above] {$S$} (n2);
+\draw[->] (n2) -- ++(1.1,0) node[right] {$D$};
+\draw[->] ([yshift=-5mm]f.east) -- node[above] {$C$} ++(2.5,0) node[right] {$B$};
+\end{tikzpicture}
+}
+\end{center}
+
+تفریق‌کننده ۴ بیتی با چهار \lr{FS} دقیقاً مانند \lr{RCA} ساخته می‌شود و قرض‌ها زنجیره می‌شوند. برای اعداد بدون علامت، آخرین قرض نتیجه مقایسه را می‌دهد:
+\[
+B_4=0\Rightarrow A\geq B,\qquad B_4=1\Rightarrow A<B
+\]
+
+\subsection{جمع‌کننده \lr{BCD}}
+
+ورودی‌ها دو رقم \lr{BCD} و یک $C_{in}$ هستند؛ پس حاصل بین ۰ تا ۱۹ است. ابتدا جمع دودویی انجام می‌شود. اگر حاصل بیشتر از ۹ باشد، باید با $6=(0110)_2$ جمع شود.
+
+\begin{center}
+\lr{
+\begin{tabular}{|c|c|c|}
+\hline
+\rl{حاصل دهدهی} & $K\,Z_3Z_2Z_1Z_0$ & \rl{پس از جمع با ۶ (دهگان، یکان)}\\
+\hline
+10 & 0\,1010 & 1\,0000\\
+11 & 0\,1011 & 1\,0001\\
+$\vdots$ & $\vdots$ & $\vdots$\\
+19 & 1\,0011 & 1\,1001\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+اگر $K$ نقلی و $Z$ حاصل جمع‌کننده اول باشد، شرط تصحیح و رقم نقلی دهدهی برابر است با:
+\[
+C_{dec}=K+Z_3Z_2+Z_3Z_1
+\]
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\node[draw,minimum width=3.6cm,minimum height=0.9cm] (t) at (0,3.2) {4-bit Adder};
+\node[draw,minimum width=3.6cm,minimum height=0.9cm] (b) at (0,0) {4-bit Adder};
+\node[draw,align=center] (l) at (-3.8,1.6) {$K+Z_3Z_2$\\$+\,Z_3Z_1$};
+\draw[->] (-0.8,4.4) node[above] {$A$} -- (-0.8,3.65);
+\draw[->] (0.8,4.4) node[above] {$B$} -- (0.8,3.65);
+\draw[->] (3,3.2) node[right] {$C_{in}$} -- (t.east);
+\draw[->] (t.west) -| node[above,near start] {$K$} (l.north);
+\draw[->] (0.8,2.75) -- node[right] {$Z_{3:0}$} (0.8,0.45);
+\draw[->] (0.8,1.6) -- (l.east);
+\draw[->] (l.south) |- (-2.4,0.9) -- node[above] {$0\,C\,C\,0$} (-0.8,0.9) -- (-0.8,0.45);
+\draw[->] (l.south) -- (-3.8,-0.8) node[below] {$C_{dec}$ (tens)};
+\draw[->] (b.south) -- (0,-1.1) node[below] {units};
+\end{tikzpicture}
+}
+\end{center}
+
+\begin{warning}
+رقم دهگان همان $C_{dec}$ است، نه نقلی خروجی جمع‌کننده دوم. مثلاً برای حاصل ۱۶ تا ۱۹، جمع‌کننده دوم نقلی تولید نمی‌کند، در حالی که دهگان برابر ۱ است.
+\end{warning}
+
+\begin{note}
+تعداد حالت‌های ورودی: ۹ بیت ورودی، یعنی $2^9=512$ حالت. حالت‌های معتبر $10\times10\times2=200$ و حالت‌های نامعتبر $312$ است.
+\end{note}
+
+\subsubsection{تأخیر جمع‌کننده \lr{BCD}}
+
+در جمع‌کننده دوم، بیت صفرم با ۰ جمع می‌شود و نقلی تولید نمی‌کند؛ بنابراین مسیر بحرانی آن فقط از سه \lr{FA} می‌گذرد.
+
+\begin{itemize}
+\item تأخیر تا تولید دهگان: $4t_{FA}+2t_g$
+\item تأخیر تا تولید یکان: $4t_{FA}+2t_g+3t_{FA}=7t_{FA}+2t_g$
+\end{itemize}
+
+\textbf{مثال:} جمع دو عدد سه‌رقمی دهدهی با سه جمع‌کننده \lr{BCD} زنجیره‌ای، با $t_{FA}=20\,\text{\lr{ns}}$ و $t_g=8\,\text{\lr{ns}}$. مسیر بحرانی از نقلی دو رقم اول می‌گذرد و به یکان رقم سوم ختم می‌شود:
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\node[draw,minimum width=1.8cm,minimum height=0.9cm] (d0) at (6,0) {BCD 0};
+\node[draw,minimum width=1.8cm,minimum height=0.9cm] (d1) at (3,0) {BCD 1};
+\node[draw,minimum width=1.8cm,minimum height=0.9cm] (d2) at (0,0) {BCD 2};
+\draw[->,very thick] (6,1.2) -- (d0.north);
+\draw[->,very thick] (d0) -- (d1);
+\draw[->,very thick] (d1) -- (d2);
+\draw[->,very thick] (d2.south) -- (0,-1.1) node[below] {units 2};
+\draw[->] (d0.south) -- (6,-1.1);
+\draw[->] (d1.south) -- (3,-1.1);
+\draw[->] (d2.west) -- ++(-0.8,0);
+\end{tikzpicture}
+}
+\end{center}
+
+\[
+T=2\,(4\times20+2\times8)+(7\times20+2\times8)=192+156=348\,\text{\lr{ns}}
+\]
+
+برای $m$ رقم ($m\geq 1$):
+\[
+T=(m-1)(4t_{FA}+2t_g)+(7t_{FA}+2t_g)
+\]
+
+\subsection{جمع‌کننده \lr{Carry Look-Ahead (CLA)}}
+
+در \lr{RCA} هر \lr{FA} منتظر نقلی مرحله قبل می‌ماند. ایده \lr{CLA} محاسبه مستقیم و موازی نقلی‌ها از روی ورودی‌ها و $C_0$ است.
+
+\[
+g_i=a_ib_i\ \text{\lr{(Generate)}},\qquad p_i=a_i\oplus b_i\ \text{\lr{(Propagate)}}
+\]
+\[
+S_i=p_i\oplus c_i,\qquad c_{i+1}=g_i+p_ic_i
+\]
+
+$g_i$ تولیدکننده نقلی و $p_i$ منتشرکننده نقلی است. با جایگذاری پی‌درپی:
+\begin{align*}
+c_1&=g_0+p_0c_0\\
+c_2&=g_1+p_1g_0+p_1p_0c_0\\
+c_3&=g_2+p_2g_1+p_2p_1g_0+p_2p_1p_0c_0\\
+c_4&=g_3+p_3g_2+p_3p_2g_1+p_3p_2p_1g_0+p_3p_2p_1p_0c_0
+\end{align*}
+
+\begin{important}
+در رابطه نقلی می‌توان $p_i=a_i+b_i$ گرفت (مطابق کتاب پترسون)، زیرا در حالت $a_i=b_i=1$ مقدار $g_i=1$ است و نقلی در هر صورت ۱ می‌شود. گیت \lr{OR} سریع‌تر و ساده‌تر از \lr{XOR} است.
+\end{important}
+
+\begin{warning}
+اگر $p_i=a_i+b_i$ باشد، دیگر رابطه $S_i=p_i\oplus c_i$ برقرار نیست. باید $S_i=a_i\oplus b_i\oplus c_i$ را جداگانه ساخت، مثلاً به شکل \lr{SOP}:
+\[
+S_i=a_ib_ic_i+\overline{a_i}\,\overline{b_i}c_i+\overline{a_i}b_i\overline{c_i}+a_i\overline{b_i}\,\overline{c_i}
+\]
+این روش تعداد ورودی گیت‌ها \lr{(GI)} را افزایش می‌دهد.
+\end{warning}
+
+\subsubsection{ساختار و تأخیر}
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\node[draw,align=center,minimum height=1.4cm,minimum width=2.4cm] (pg) at (0,0) {$p_i,\,g_i$\\XOR, AND\\$2t$};
+\node[draw,align=center,minimum height=1.4cm,minimum width=2.4cm] (cl) at (4,0) {Look-Ahead\\AND-OR\\$2t$};
+\node[draw,align=center,minimum height=1.4cm,minimum width=2.4cm] (sm) at (8,0) {$S_i=p_i\oplus c_i$\\XOR\\$2t$};
+\draw[->] (-2.2,0) node[left] {$a_i,b_i$} -- (pg);
+\draw[->] (pg) -- node[above] {$p,g$} (cl);
+\draw[->] (cl) -- node[above] {$c_i$} (sm);
+\draw[->] (sm) -- ++(2,0) node[right] {$S_i$};
+\draw[->] (4,1.5) node[above] {$c_0$} -- (cl);
+\draw[->] (pg.south) -- ++(0,-0.5) -| node[below,near start] {$p_i$} (sm.south);
+\draw[->] (cl.south) -- ++(0,-1) node[below] {$c_4$};
+\end{tikzpicture}
+}
+\end{center}
+
+با فرض تأخیر $t$ برای \lr{AND} و \lr{OR} و $2t$ برای \lr{XOR}:
+\begin{itemize}
+\item نقلی‌ها (از جمله $c_4$) پس از $4t$ آماده می‌شوند.
+\item تمام بیت‌های مجموع پس از $6t$ آماده می‌شوند (حالت پیش‌فرض).
+\end{itemize}
+
+\begin{note}
+گیت‌های \lr{AND} لایه پیش‌بینی موازی کار می‌کنند، اما با افزایش عرض جمع‌کننده، تعداد ورودی گیت‌های \lr{AND} و \lr{OR} \lr{(Fan-in)} بزرگ می‌شود. به همین دلیل معمولاً بلوک‌های ۴ بیتی ساخته و آن‌ها را آبشاری \lr{(Ripple)} یا با سطح دوم \lr{Look-Ahead} به هم وصل می‌کنند.
+\end{note}
+
+\subsubsection{جمع ۱۲ بیتی با سه \lr{CLA} چهاربیتی}
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\node[draw,minimum width=2.4cm,minimum height=1cm] (u0) at (8,0) {CLA 3:0};
+\node[draw,minimum width=2.4cm,minimum height=1cm] (u1) at (4,0) {CLA 7:4};
+\node[draw,minimum width=2.4cm,minimum height=1cm] (u2) at (0,0) {CLA 11:8};
+\draw[->] (10.4,0) node[right] {$C_0$} -- (u0);
+\draw[->] (u0) -- node[above] {$C_4$} node[below] {$4t$} (u1);
+\draw[->] (u1) -- node[above] {$C_8$} node[below] {$6t$} (u2);
+\draw[->] (u2.west) -- ++(-1,0) node[left] {$C_{12}$ ($8t$)};
+\draw[->] (u0.south) -- ++(0,-0.7) node[below] {$S_{3:0}$ ($6t$)};
+\draw[->] (u1.south) -- ++(0,-0.7) node[below] {$S_{7:4}$ ($8t$)};
+\draw[->] (u2.south) -- ++(0,-0.7) node[below] {$S_{11:8}$ ($10t$)};
+\draw[->] (8,1.2) node[above] {$A_{3:0},B_{3:0}$} -- (u0);
+\draw[->] (4,1.2) node[above] {$A_{7:4},B_{7:4}$} -- (u1);
+\draw[->] (0,1.2) node[above] {$A_{11:8},B_{11:8}$} -- (u2);
+\end{tikzpicture}
+}
+\end{center}
+
+مسیر بحرانی به $S_{11:8}$ می‌رسد: تولید $p,g$ ($2t$)، سه مرحله منطق نقلی ($3\times2t$) و \lr{XOR} نهایی ($2t$)، در مجموع $10t$. \lr{RCA} دوازده‌بیتی با $t_{FA}=2t$ تأخیر $24t$ دارد.
+
+\begin{important}
+برای جمع دو عدد $n$ بیتی با بلوک‌های \lr{CLA} $k$ بیتی آبشاری ($n \bmod k=0$) و با مدل تأخیر بالا:
+\[
+T=\left(\frac{n}{k}+2\right)\times 2t
+\]
+دو واحد اضافه مربوط به تولید $p,g$ در ابتدا و \lr{XOR} مجموع در انتها است.
+\end{important}
+
+\subsubsection{مثال: تغییر خروجی‌های \lr{RCA} در طول زمان}
+
+% در جزوه «تأخیر هر گیت ۱۰ns» نوشته شده و ورودی‌ها درج نشده‌اند. جدول با تأخیر ۱۰ns برای هر FA سازگار است.
+% ورودی‌های A=1111 و B=1001 از روی جدول بازسازی شده‌اند (تنها پاسخ ممکن نیستند).
+فرض کنید تأخیر هر \lr{FA} برابر $10\,\text{\lr{ns}}$، مقدار اولیه خروجی‌ها و نقلی‌ها صفر، $C_0=0$ و ورودی‌ها $A=1111$ و $B=1001$ باشند:
+
+\begin{center}
+\lr{
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\rl{زمان} & $C_4$ & $S_3$ & $S_2$ & $S_1$ & $S_0$\\
+\hline
+$0$ ns & 0 & 0 & 0 & 0 & 0\\
+$10$ ns & 1 & 0 & 1 & 1 & 0\\
+$20$ ns & 1 & 0 & 1 & 0 & 0\\
+$30$ ns & 1 & 0 & 0 & 0 & 0\\
+$40$ ns & 1 & 1 & 0 & 0 & 0\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\begin{warning}
+خروجی‌های میانی \lr{RCA} ممکن است موقتاً نادرست باشند. نتیجه فقط پس از انتشار کامل نقلی معتبر است (در این مثال $11000_2=24$).
+\end{warning}
+
+\subsection{رمزگشا \lr{(Decoder)}}
+
+رمزگشای $n\times 2^n$ با دریافت $n$ ورودی، در هر لحظه (در حالت فعال) دقیقاً یکی از $2^n$ خروجی را فعال می‌کند. در حالت \lr{Active-High} هر خروجی یک \textbf{مینترم} است و مدار داخلی $2^n$ گیت \lr{AND} دارد.
+
+\begin{center}
+\lr{
+\begin{tabular}{|cc|cccc|}
+\hline
+$a$ & $b$ & $m_0=\overline{a}\,\overline{b}$ & $m_1=\overline{a}b$ & $m_2=a\overline{b}$ & $m_3=ab$\\
+\hline
+0 & 0 & 1 & 0 & 0 & 0\\
+0 & 1 & 0 & 1 & 0 & 0\\
+1 & 0 & 0 & 0 & 1 & 0\\
+1 & 1 & 0 & 0 & 0 & 1\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+در حالت \lr{Active-Low} گیت‌های \lr{AND} به \lr{NAND} تبدیل می‌شوند و خروجی‌ها \textbf{ماکسترم} هستند:
+\[
+M_0=a+b,\quad M_1=a+\overline{b},\quad M_2=\overline{a}+b,\quad M_3=\overline{a}+\overline{b}
+\]
+
+\subsubsection{هزینه ورودی گیت}
+
+% عدد «۱» در فرمول جزوه به وارونگر Enable تعبیر شده است.
+برای رمزگشای دارای \lr{Enable}:
+\[
+GI=2^n(n+1)+n+1
+\]
+\begin{itemize}
+\item $2^n(n+1)$ برای گیت‌های \lr{AND} است که هرکدام $n$ ورودی آدرس و یک ورودی $E$ دارند.
+\item $n$ برای وارونگرهای ورودی است که گاهی از آن صرف‌نظر می‌شود.
+\item ۱ برای وارونگر \lr{Enable} (در صورت وجود) است که معمولاً حساب نمی‌شود.
+\end{itemize}
+
+\subsubsection{رمزگشایی ماتریسی}
+
+رمزگشای $4\times16$ را می‌توان با دو رمزگشای $2\times4$ (سطر و ستون) و ۱۶ گیت \lr{AND} دوورودی ساخت:
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\node[draw,minimum width=1.2cm,minimum height=4cm,align=center] (r) at (-2,-1.5) {Dec\\$2\times4$};
+\node[draw,minimum width=5cm,minimum height=1cm] (c) at (2.25,1.6) {Dec $2\times4$};
+\draw[->] (-3.6,-1) node[left] {$a$} -- (-2.6,-1);
+\draw[->] (-3.6,-2) node[left] {$b$} -- (-2.6,-2);
+\draw[->] (1.5,2.8) node[above] {$c$} -- (1.5,2.1);
+\draw[->] (3,2.8) node[above] {$d$} -- (3,2.1);
+\foreach \r in {0,1,2,3}{\draw (-1.4,-\r) -- (4.5,-\r);}
+\foreach \q in {0,1,2,3}{\draw (1.5*\q,1.1) -- (1.5*\q,-3);}
+\foreach \r in {0,1,2,3}{
+\foreach \q in {0,1,2,3}{
+\pgfmathtruncatemacro{\k}{4*\r+\q}
+\node[draw,fill=white,minimum size=6mm] at (1.5*\q,-\r) {$m_{\k}$};
+}}
+\end{tikzpicture}
+}
+\end{center}
+
+\begin{important}
+بدون احتساب وارونگرها و \lr{Enable}:
+\begin{itemize}
+\item پیاده‌سازی مستقیم: $16\times4=64$ ورودی گیت.
+\item پیاده‌سازی ماتریسی: $8+8+16\times2=48$ ورودی گیت.
+\end{itemize}
+\end{important}
+
+\subsection{رمزگذار \lr{(Encoder)}}
+
+\subsubsection{رمزگذار ساده $4\times2$}
+
+فرض می‌شود در هر لحظه \textbf{دقیقاً یک ورودی} برابر ۱ است و سایر حالت‌ها \lr{Don't Care} هستند.
+
+\begin{center}
+\lr{
+\begin{tabular}{|cccc|cc|}
+\hline
+$x_3$ & $x_2$ & $x_1$ & $x_0$ & $A_1$ & $A_0$\\
+\hline
+0 & 0 & 0 & 1 & 0 & 0\\
+0 & 0 & 1 & 0 & 0 & 1\\
+0 & 1 & 0 & 0 & 1 & 0\\
+1 & 0 & 0 & 0 & 1 & 1\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\[
+A_1=x_3+x_2,\qquad A_0=x_3+x_1
+\]
+
+\begin{warning}
+$A_1$ (بیت پرارزش) برابر $x_3+x_2$ و $A_0$ برابر $x_3+x_1$ است. جابه‌جا نوشتن این دو رابطه اشتباهی رایج است.
+\end{warning}
+
+\subsubsection{رمزگذار اولویت‌دار \lr{(Priority Encoder)}}
+
+اگر چند ورودی هم‌زمان ۱ باشند، ورودی با اولویت بالاتر (در اینجا $x_3$) رمز می‌شود. خروجی $V$ \lr{(Valid)} وجود حداقل یک ورودی فعال را نشان می‌دهد.
+
+\begin{center}
+\lr{
+\begin{tabular}{|cccc|cc|c|}
+\hline
+$x_3$ & $x_2$ & $x_1$ & $x_0$ & $A_1$ & $A_0$ & $V$\\
+\hline
+1 & X & X & X & 1 & 1 & 1\\
+0 & 1 & X & X & 1 & 0 & 1\\
+0 & 0 & 1 & X & 0 & 1 & 1\\
+0 & 0 & 0 & 1 & 0 & 0 & 1\\
+0 & 0 & 0 & 0 & X & X & 0\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\[
+A_1=x_3+x_2,\qquad A_0=x_3+\overline{x_2}\,x_1,\qquad V=x_3+x_2+x_1+x_0
+\]
+
+\subsection{تسهیم‌کننده و توزیع‌کننده}
+
+\subsubsection{تسهیم‌کننده \lr{(Multiplexer)}}
+
+\lr{MUX} با $n$ خط انتخاب، یکی از $2^n$ ورودی را به خروجی منتقل می‌کند. برای $4\times1$:
+\[
+f=\overline{S_1}\,\overline{S_0}I_0+\overline{S_1}S_0I_1+S_1\overline{S_0}I_2+S_1S_0I_3
+\]
+
+\begin{center}
+\lr{
+\begin{tabular}{|cc|c|}
+\hline
+$S_1$ & $S_0$ & $f$\\
+\hline
+0 & 0 & $I_0$\\
+0 & 1 & $I_1$\\
+1 & 0 & $I_2$\\
+1 & 1 & $I_3$\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+مدار داخلی آن چهار \lr{AND} سه‌ورودی و یک \lr{OR} چهارورودی است (به‌علاوه وارونگرهای خطوط انتخاب).
+
+\begin{important}
+\lr{MUX} \textbf{کامل ضعیف} است: با در دسترس بودن ثابت‌های ۰ و ۱ می‌توان هر تابع منطقی را با آن ساخت.
+\end{important}
+
+\paragraph{پیاده‌سازی با رمزگشا}
+خروجی‌های رمزگشا را می‌توان با \lr{AND-OR} ترکیب کرد، یا برای کنترل بافرهای سه‌حالته \lr{(Tri-State)} به کار برد.
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\node[draw,minimum width=1.3cm,minimum height=4cm,align=center] (d) at (0,0) {Dec\\$2\times4$};
+\draw[->] (-1.6,0.5) node[left] {$S_1$} -- (-0.65,0.5);
+\draw[->] (-1.6,-0.5) node[left] {$S_0$} -- (-0.65,-0.5);
+\foreach \i/\y in {0/1.5,1/0.5,2/-0.5,3/-1.5}{
+\draw (2,\y+0.35) -- (2,\y-0.35) -- (2.7,\y) -- cycle;
+\draw (1.1,\y) node[above] {$I_{\i}$} -- (2,\y);
+\draw (0.65,\y-0.25) -- (0.9,\y-0.25) -- (0.9,\y-0.45) -- (2.35,\y-0.45) -- (2.35,\y-0.18);
+\draw (2.7,\y) -- (3.5,\y);
+}
+\draw (3.5,1.5) -- (3.5,-1.5);
+\draw[->] (3.5,0) -- (4.3,0) node[right] {$f$};
+\end{tikzpicture}
+}
+\end{center}
+
+\begin{warning}
+خروجی‌های بافرهای سه‌حالته را فقط زمانی می‌توان به هم وصل کرد که در هر لحظه حداکثر یکی فعال باشد. رمزگشا این شرط را تضمین می‌کند.
+\end{warning}
+
+\subsubsection{توزیع‌کننده \lr{(Demultiplexer)}}
+
+\lr{DEMUX} ورودی $I$ را با $n$ خط انتخاب به یکی از $2^n$ خروجی می‌فرستد:
+\[
+Y_i=I\cdot m_i(S)
+\]
+
+\begin{note}
+\lr{DEMUX} از نظر ساختاری معادل رمزگشای دارای \lr{Enable} است: خطوط انتخاب همان ورودی‌های آدرس و $I$ همان \lr{Enable} است.
+\end{note}
+
+\subsection{قطعات منطقی برنامه‌پذیر \lr{(PLD)}}
+
+\lr{PLD (Programmable Logic Device)} سخت‌افزاری است که منطق آن پس از ساخت تراشه تعیین می‌شود. دسته‌های اصلی آن عبارت‌اند از \lr{SPLD (Simple PLD)}، \lr{CPLD (Complex PLD)} و \lr{FPGA}. در مقابل، \lr{ASIC (Application-Specific IC)} برای کاربردی خاص ساخته می‌شود و جزو \lr{PLD}ها نیست.
+
+\begin{important}
+\begin{center}
+\lr{
+\begin{tabular}{|c|c|c|}
+\hline
+\rl{قطعه} & \rl{آرایه \lr{AND}} & \rl{آرایه \lr{OR}}\\
+\hline
+ROM & \rl{ثابت} & \rl{برنامه‌پذیر}\\
+PLA & \rl{برنامه‌پذیر} & \rl{برنامه‌پذیر}\\
+PAL & \rl{برنامه‌پذیر} & \rl{ثابت}\\
+\hline
+\end{tabular}
+}
+\end{center}
+\end{important}
+
+\subsubsection{حافظه \lr{ROM}}
+
+\lr{ROM} با اندازه $2^n\times m$ از یک رمزگشای $n\times 2^n$ (آرایه \lr{AND} ثابت) و $m$ گیت \lr{OR} برنامه‌پذیر تشکیل می‌شود. ظرفیت آن $2^n\cdot m$ بیت است و جدول درستی $m$ تابع $n$متغیره را مستقیماً ذخیره می‌کند؛ همان ایده \lr{LUT (Look-Up Table)}.
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\node[draw,minimum width=1.6cm,minimum height=2.6cm,align=center] (d) at (0,0) {Dec\\$n\times 2^n$};
+\draw[->] (-2,0) node[left] {$n$ inputs} -- (d);
+\foreach \y in {1,0.5,-1}{\draw (0.8,\y) -- (5,\y);}
+\node at (1.4,-0.2) {$\vdots$};
+\foreach \x/\n in {2/$f_0$,3/$f_1$,4.6/$f_{m-1}$}{
+\draw (\x,1.2) -- (\x,-1.6);
+\node[draw] (o) at (\x,-1.9) {OR};
+\draw[->] (o.south) -- ++(0,-0.5) node[below] {\n};
+}
+\node at (3.8,-1.9) {$\cdots$};
+\end{tikzpicture}
+}
+\end{center}
+
+% تعبیر شکل صفحه ۱۴ درباره ورودی‌های قطع‌شده گیت OR
+\begin{note}
+در مدل برنامه‌ریزی آرایه \lr{OR}، ورودی قطع‌شده گیت باید مقدار منطقی ۰ داشته باشد (مثلاً از طریق اتصال به زمین). اتصال ورودی‌های استفاده‌نشده فقط به یکدیگر، مقدار آن‌ها را مشخص نمی‌کند.
+\end{note}
+
+\subsubsection{آرایه \lr{PLA}}
+
+در \lr{PLA} هر دو آرایه \lr{AND} و \lr{OR} برنامه‌پذیرند. سخت‌افزار بهینه‌تر است و جملات ضرب بین خروجی‌ها مشترک می‌شوند، اما ساده‌سازی هم‌زمان توابع دشوارتر است. تعداد جملات ضرب محدود است و بسیاری از \lr{PLA}ها در خروجی یک \lr{XOR} برنامه‌پذیر دارند تا بتوان $f$ یا $\overline{f}$ را انتخاب کرد.
+
+\textbf{مثال:}
+\begin{center}
+\lr{
+\begin{tabular}{|c|cccc|}
+\hline
+$f_1$: $a\backslash bc$ & 00 & 01 & 11 & 10\\
+\hline
+0 & 0 & 0 & 1 & 0\\
+1 & 0 & 1 & 1 & 1\\
+\hline
+\end{tabular}
+\qquad
+\begin{tabular}{|c|cccc|}
+\hline
+$f_2$: $a\backslash bc$ & 00 & 01 & 11 & 10\\
+\hline
+0 & 1 & 0 & 0 & 1\\
+1 & 1 & 0 & 1 & 0\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\begin{align*}
+f_1&=ab+ac+bc, & \overline{f_1}&=\overline{a}\,\overline{b}+\overline{a}\,\overline{c}+\overline{b}\,\overline{c}\\
+f_2&=\overline{a}\,\overline{c}+\overline{b}\,\overline{c}+abc
+\end{align*}
+
+پیاده‌سازی $f_1$ و $f_2$ به شش جمله ضرب نیاز دارد. با ساختن $\overline{f_1}$ و وارون کردن آن در خروجی، دو جمله مشترک می‌شوند و فقط \textbf{چهار جمله} لازم است.
+
+\begin{center}
+\lr{
+\begin{tikzpicture}
+\foreach \y/\n in {5/$a$,4.5/$\overline{a}$,3.8/$b$,3.3/$\overline{b}$,2.6/$c$,2.1/$\overline{c}$}{
+\draw (0,\y) node[left] {\n} -- (5,\y);}
+\foreach \x/\n in {1.2/$P_1$,2.2/$P_2$,3.2/$P_3$,4.2/$P_4$}{
+\draw (\x,5.3) node[above] {\n} -- (\x,-0.3);
+\node[draw,fill=white] at (\x,1.3) {\&};}
+\foreach \x/\y in {1.2/4.5,1.2/3.3,2.2/4.5,2.2/2.1,3.2/3.3,3.2/2.1,4.2/5,4.2/3.8,4.2/2.6}{
+\node at (\x,\y) {$\times$};}
+\node[draw] (o1) at (5.8,0.5) {OR};
+\node[draw] (o2) at (5.8,-0.3) {OR};
+\draw (0.6,0.5) -- (o1);
+\draw (0.6,-0.3) -- (o2);
+\foreach \x/\y in {1.2/0.5,2.2/0.5,3.2/0.5,2.2/-0.3,3.2/-0.3,4.2/-0.3}{
+\node at (\x,\y) {$\times$};}
+\node[draw,circle,inner sep=1pt] (x1) at (7.6,0.5) {$\oplus$};
+\node[draw,circle,inner sep=1pt] (x2) at (7.6,-0.3) {$\oplus$};
+\draw (o1) -- node[above] {$\overline{f_1}$} (x1);
+\draw (o2) -- node[below] {$f_2$} (x2);
+\draw (7.6,1.2) node[above] {1} -- (x1);
+\draw (7.6,-1) node[below] {0} -- (x2);
+\draw[->] (x1) -- ++(0.9,0) node[right] {$f_1$};
+\draw[->] (x2) -- ++(0.9,0) node[right] {$f_2$};
+\end{tikzpicture}
+}
+\end{center}
+
+\subsubsection{آرایه \lr{PAL}}
+
+در \lr{PAL} فقط آرایه \lr{AND} برنامه‌پذیر است و اتصالات \lr{OR} ثابت‌اند.
+
+\begin{itemize}
+\item اتصالات برنامه‌پذیر \lr{(Fuse)} تأخیر ایجاد می‌کنند. چون \lr{PAL} فقط یک آرایه برنامه‌پذیر دارد، معمولاً از \lr{PLA} سریع‌تر است.
+\item سخت‌افزار و انعطاف‌پذیری آن از \lr{PLA} کمتر است.
+\item هر خروجی تعداد محدودی جمله ضرب دارد؛ بنابراین ساده‌سازی توابع اهمیت زیادی دارد.
+\item با بازخورد خروجی به ورودی آرایه \lr{AND} می‌توان تعداد جملات را گسترش داد \lr{(Expansion)}، به بهای تأخیر بیشتر.
+\end{itemize}
+
+\begin{warning}
+در \lr{PAL} برخلاف \lr{PLA}، گیت‌های \lr{OR} نمی‌توانند آزادانه از جملات ضرب یکدیگر استفاده کنند. اگر دو خروجی به جمله یکسانی نیاز داشته باشند، معمولاً باید آن جمله در هر دو گروه ساخته شود.
+\end{warning}
