@@ -1,24 +1,33 @@
+    \addtocontents{toc}{%
+        \protect\vspace{6pt}
+        \protect\noindent
+        \protect\textcolor{MainSectionColor}{%
+            \protect\hdashrule{\linewidth}{0.6pt}{3pt 2pt}%
+        }%
+        \protect\par
+        \protect\vspace{6pt}
+    }
+
+
 
 
 \newcommand{\lesson}[2]{%
     \clearpage
     \thispagestyle{empty}
-
-    % اضافه کردن به فهرست مطالب
-    \addcontentsline{toc}{part}{#2}
-
+    
     \vspace*{\fill}
-
+    
     \begin{center}
         {\color{PartColor}
-         \fontsize{52}{60}\selectfont #1\par}
-
+        \fontsize{52}{60}\selectfont #1\par}
+        
         \vspace{1.5cm}
-
+        
         {\TitleFont\fontsize{30}{45}\selectfont #2\par}
     \end{center}
-
+    
     \vspace*{\fill}
-
+    
+    \addcontentsline{toc}{part}{#2}
     \clearpage
 }
