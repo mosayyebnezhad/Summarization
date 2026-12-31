@@ -17,3 +17,10 @@
 
 # macOS
 .DS_Store
+
+
+# Images for preproduced
+*.png
+*.jpg
+*.jpeg
+*.gif
